@@ -1,5 +1,6 @@
 ## Changelog
 --- develop ---
+* dev: Batch permission changes in plugin CI and fail the log check when the Cacti log is missing or unreadable. Remove unsupported Composer quality steps from the Cacti 1.2.x fixture.
 * issue#154: Scan nested plugin PHP directories recursively in `locales/build_gettext.sh` and `tests/bin/check-i18n-pot.php` instead of stopping at `-maxdepth 2`, regenerate `locales/po/cacti.pot` to include the 38 previously omitted strings from `includes/setup/settings.php` and `includes/polling/processregion.php`, pass the `'gpsmap'` text domain to the `'IP %s'` string in `includes/polling/processregion.php`, and remove orphan `locales/LC_MESSAGES/ka.mo`
 * dev: Run the CI poller with the shared runner group so RRD files and structured directories pass permission verification
 * security: Move the map region navigation's 'Start Over' and 'Print' buttons from inline `onclick` handlers to delegated jQuery bindings in `js/GPSMaps.js` (via `gpsmapStartOver`/`gpsmapPrint` classes) so the map no longer trips Cacti's Content-Security-Policy script-src-attr directive
