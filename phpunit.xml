@@ -27,6 +27,7 @@
     -->
     <source>
         <include>
+            <file>setup.php</file>
             <file>class/hosts_class.php</file>
             <file>gpsmap_security.php</file>
             <file>includes/polling/functions.php</file>
