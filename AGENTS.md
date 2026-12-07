@@ -1,11 +1,11 @@
-# GitHub Copilot Instructions
+# AI Coding Agent Instructions
 
 ## Priority Guidelines
 
 When generating code for this repository:
 
 1. **Version Compatibility**: This is a Cacti plugin (`gpsmap`, version 2.1) targeting Cacti 1.2.15+
-2. **Context Files**: Prioritize patterns and standards defined in this file (`.github/copilot-instructions.md`)
+2. **Context Files**: Prioritize patterns and standards defined in this file (`AGENTS.md`)
 3. **Codebase Patterns**: When context files don't provide specific guidance, scan the codebase for established patterns
 4. **Architectural Consistency**: Maintain plugin-based architecture extending Cacti core
 5. **Code Quality**: Prioritize security, maintainability, and compatibility in all generated code
@@ -91,6 +91,12 @@ ALL PHP files MUST include the standard GPL v2 license header used throughout th
  +-------------------------------------------------------------------------+
 */
 ```
+
+### JavaScript
+
+- Use jQuery for all JavaScript DOM selection and manipulation, and always reference it through the `$` alias, for example `$('#id')`, `$('.class').addClass('active')`, and `$(document).on('click', '.selector', handler)`.
+- Do not use native DOM APIs to select or manipulate elements (`document.getElementById()`, `document.querySelector()`/`querySelectorAll()`, `getElementsByClassName()`, `innerHTML`, `classList`, `element.style`, `addEventListener()`, and similar), and do not write the long-form `jQuery(...)` in place of `$`.
+- These rules apply to new or edited plugin code. Do not apply them to vendored or third-party code: `js/infobubble.js` is the upstream Google Maps InfoBubble library, and calls into the Google Maps JavaScript API (`google.maps.*`) operate on native DOM nodes by design. Do not rewrite existing files just to comply.
 
 ## Security Standards
 
