@@ -38,6 +38,7 @@
             <file>includes/icons.php</file>
             <file>includes/customicons.php</file>
             <file>includes/dns.php</file>
+            <file>includes/setup/settings.php</file>
             <file>includes/polling.php</file>
         </include>
     </source>
