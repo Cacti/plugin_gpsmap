@@ -1,5 +1,7 @@
 {
-    "tombstones": [],
+    "tombstones": [
+        "print.php"
+    ],
     "expected": [
         "AGENTS.md",
         "CHANGELOG.md",
@@ -10,6 +12,7 @@
         "class/",
         "gpsmap.php",
         "gpsmap_dns.php",
+        "gpsmap_print.php",
         "gpsmap_security.php",
         "gpstemplates.php",
         "images/",
@@ -18,7 +21,6 @@
         "js/",
         "locales/",
         "manifest.json",
-        "print.php",
         "setup.php"
     ],
     "whitelist": []

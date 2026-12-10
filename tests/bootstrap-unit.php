@@ -403,7 +403,7 @@ if (!function_exists('get_request_var')) {
 
 if (!function_exists('get_nfilter_request_var')) {
 	function get_nfilter_request_var($name) {
-		return '';
+		return $_REQUEST[$name] ?? '';
 	}
 }
 

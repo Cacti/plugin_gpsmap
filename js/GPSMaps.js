@@ -219,11 +219,18 @@ var gpsmap = {
 			+ xmlMarker.getAttribute('latency')
 		;
 
-		var shift = this.t_error + .0002,
+		/* Tab Radius is in degrees of latitude.  A degree of longitude shrinks
+		 * with cos(latitude), so the east-west window is widened to cover the
+		 * same ground distance at every latitude (issue #105).  The floor keeps
+		 * the window finite at the poles. */
+		var lngScale = 1 / Math.max(Math.cos(point.lat() * Math.PI / 180), 0.01),
+			lngError = this.t_error * lngScale,
+			shift = this.t_error + .0002,
+			lngShift = shift * lngScale,
 			n_coord = mapMarker.getPosition().lat() + this.t_error,
 			s_coord = mapMarker.getPosition().lat() - this.t_error,
-			e_coord = mapMarker.getPosition().lng() + this.t_error,
-			w_coord = mapMarker.getPosition().lng() - this.t_error
+			e_coord = mapMarker.getPosition().lng() + lngError,
+			w_coord = mapMarker.getPosition().lng() - lngError
 		;
 
 		mapMarker.inBounds = new google.maps.LatLngBounds(
@@ -233,8 +240,8 @@ var gpsmap = {
 
 		mapMarker.n_outer = mapMarker.startcoord.lat() + shift;
 		mapMarker.s_outer = mapMarker.startcoord.lat() - shift;
-		mapMarker.e_outer = mapMarker.startcoord.lng() + shift;
-		mapMarker.w_outer = mapMarker.startcoord.lng() - shift;
+		mapMarker.e_outer = mapMarker.startcoord.lng() + lngShift;
+		mapMarker.w_outer = mapMarker.startcoord.lng() - lngShift;
 		mapMarker.outBounds = null;
 
 		return mapMarker;
@@ -370,6 +377,6 @@ $(function() {
 	$(document).off('click.gpsmapNav', '.gpsmapPrint')
 		.on('click.gpsmapNav', '.gpsmapPrint', function(event) {
 			event.preventDefault();
-			window.open('print.php');
+			window.open('gpsmap_print.php');
 		});
 });

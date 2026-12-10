@@ -62,8 +62,7 @@ function plugin_gpsmap_install() {
 	api_plugin_register_hook('gpsmap', 'poller_bottom',         'gpsmap_poller_bottom',        'includes/polling.php');
 	api_plugin_register_hook('gpsmap', 'page_head',             'gpsmap_page_head',            'setup.php');
 
-	api_plugin_register_realm('gpsmap', 'gpstemplates.php,gpstemplates_add.php',__('Configure Maps', 'gpsmap'), 1);
-	api_plugin_register_realm('gpsmap', 'gpsmap.php', __('View Maps', 'gpsmap'), 1);
+	gpsmap_setup_realms();
 
 	require_once($config['base_path'] . '/plugins/gpsmap/includes/setup/database.php');
 
@@ -84,6 +83,22 @@ function plugin_gpsmap_install() {
 	} else {
 		cacti_log('ERROR: gpsmap installation could not create or verify the required database schema; correct the database error and retry from Plugin Management', false, 'GPSMAP');
 	}
+}
+
+/**
+ * Registers the plugin's two realms (Configure Maps, View Maps). Called
+ * from plugin_gpsmap_install() and gpsmap_upgrade_database(), so a page
+ * added to an existing realm joins it on upgrade. Cacti matches an
+ * existing realm on any of its listed files, so the realm keeps its id
+ * and every user and group grant survives the re-registration. The name
+ * must contain "setup": Cacti only accepts realm registration from
+ * install, upgrade or setup functions.
+ *
+ * @return void
+ */
+function gpsmap_setup_realms(): void {
+	api_plugin_register_realm('gpsmap', 'gpstemplates.php,gpstemplates_add.php', __('Configure Maps', 'gpsmap'), 1);
+	api_plugin_register_realm('gpsmap', 'gpsmap.php,gpsmap_print.php', __('View Maps', 'gpsmap'), 1);
 }
 
 /**

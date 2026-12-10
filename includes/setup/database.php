@@ -105,6 +105,8 @@ function gpsmap_upgrade_database(string $old = '', bool $force = false): void {
 
 	require_once($config['base_path'] . '/plugins/gpsmap/setup.php');
 
+	gpsmap_setup_realms();
+
 	/* Recorded last, and only when every migration reported success.
 	 * gpsmap_check_upgrade() gates on this option, so writing it earlier would
 	 * mark the plugin current even though a failed ALTER left the schema
