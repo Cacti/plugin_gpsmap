@@ -103,6 +103,11 @@ function gpsmap_upgrade_database(string $old = '', bool $force = false): void {
 		}
 	}
 
+	/* The Geolocation URL setting was never used and is no longer offered. */
+	if (version_compare($old, '3.0', '<')) {
+		db_execute_prepared('DELETE FROM settings WHERE name = ?', ['gpsmap_geoloc']);
+	}
+
 	require_once($config['base_path'] . '/plugins/gpsmap/setup.php');
 
 	gpsmap_setup_realms();

@@ -205,19 +205,14 @@ var gpsmap = {
 		mapMarker.line = null;
 		mapMarker.shifted = 0;
 		mapMarker.name = name;
-		mapMarker.html = '<a href="../../graph_view.php?action=preview&host_id='
-			+ xmlMarker.getAttribute('id')
-			+ '"><b>'
-			+ name 
-			+ '</b></a><br />'
-			+ xmlMarker.getAttribute('address')
-			+ '<br /> Avalability: '
-			+ xmlMarker.getAttribute('availability')
-			+ '<br /> Type: '
-			+ xmlMarker.getAttribute('type')
-			+ '<br /> Latency: '
-			+ xmlMarker.getAttribute('latency')
-		;
+		mapMarker.info = {
+			id: xmlMarker.getAttribute('id'),
+			name: name,
+			address: xmlMarker.getAttribute('address'),
+			availability: xmlMarker.getAttribute('availability'),
+			type: xmlMarker.getAttribute('type'),
+			latency: xmlMarker.getAttribute('latency')
+		};
 
 		/* Tab Radius is in degrees of latitude.  A degree of longitude shrinks
 		 * with cos(latitude), so the east-west window is widened to cover the
@@ -245,6 +240,27 @@ var gpsmap = {
 		mapMarker.outBounds = null;
 
 		return mapMarker;
+	},
+
+	// -------------------------------------------------------------------------
+	/* Builds a marker's popup as DOM nodes.  The values come from device
+	 * descriptions and hostnames, which getAttribute() returns unescaped, so
+	 * they are inserted as text, never as markup.  A fresh node is returned
+	 * each time because one node cannot sit in two popups at once. */
+	markerContent : function(info) {
+		var line = function(label, value) {
+			return $('<div>').text(label + (value === null ? '' : value));
+		};
+
+		return $('<div>').append(
+			$('<a>')
+				.attr('href', '../../graph_view.php?action=preview&host_id=' + encodeURIComponent(info.id === null ? '' : info.id))
+				.append($('<b>').text(info.name === null ? '' : info.name)),
+			line('', info.address),
+			line('Availability: ', info.availability),
+			line('Type: ', info.type),
+			line('Latency: ', info.latency)
+		)[0];
 	},
 
 	// -------------------------------------------------------------------------
@@ -345,7 +361,7 @@ var gpsmap = {
 					this.targeted = 0;
 					this.outBounds = null;
 
-					infoWindow.setContent(this.html);
+					infoWindow.setContent(self.markerContent(this.info));
 					infoWindow.open(self.map, this);
 				} else if (step > 1) {
 					var tempCount = 0;
@@ -354,7 +370,10 @@ var gpsmap = {
 							tempCount++;
 							infoBubble.addTab(
 								'Point ' + tempCount,
-								'<div style="width:' + (88 * step) + 'px;"></div>' + self.markerArray[x].html
+								$('<div>').append(
+									$('<div>').css('width', (88 * step) + 'px'),
+									self.markerContent(self.markerArray[x].info)
+								)[0]
 							);
 						}
 						self.markerArray[x].targeted = 0;

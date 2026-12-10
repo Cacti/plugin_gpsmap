@@ -224,7 +224,9 @@ function gpsmap_check_upgrade(bool $force = false) {
 /**
  * Hook implementation for Cacti's 'page_head' filter. Includes the
  * Google Maps JavaScript API (with the configured API key, when set) and
- * this plugin's GPSMaps.js/infobubble.js scripts on every page. Called by
+ * this plugin's GPSMaps.js/infobubble.js scripts on the map page only, so
+ * no other Cacti page runs third-party script. gpsmap.php reloads itself
+ * in full when Cacti loads it into another page with AJAX. Called by
  * Cacti core via api_plugin_hook('page_head', ...) while rendering the
  * page <head> section.
  *
@@ -236,7 +238,15 @@ function gpsmap_check_upgrade(bool $force = false) {
 function gpsmap_page_head() {
 	global $config;
 
+	if (basename(get_current_page()) !== 'gpsmap.php') {
+		return;
+	}
+
 	$apiKey = read_config_option('gpsmap_apikey');
+
+	/* gpsmap.php reloads itself in full when this marker is missing, which is
+	 * how it tells an AJAX insertion from a full page load. */
+	print "<script type='text/javascript' " . plugin_gpsmap_csp_nonce() . ">window.gpsmapHeadLoaded = true;</script>" . PHP_EOL;
 
 	print "<script type='text/javascript' " . plugin_gpsmap_csp_nonce() . " src='https://maps.googleapis.com/maps/api/js?" . (empty($apiKey) === false ? 'key=' . rawurlencode($apiKey) . '&amp;' : '') . "libraries=geometry'></script>" . PHP_EOL;
 	print get_md5_include_js('plugins/gpsmap/js/GPSMaps.js');

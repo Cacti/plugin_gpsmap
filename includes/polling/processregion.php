@@ -440,7 +440,6 @@ function gpsmap_render_region(array $hostArrays, string $subnet, ?GpsmapPollStat
 
 	gpsmap_reset_devices($hostArrays);
 
-	$kmlDomain  = read_config_option('base_url');
 	$body       = '';
 	$iparray    = [];
 	$ipwriteout = [];
@@ -520,7 +519,7 @@ function gpsmap_render_region(array $hostArrays, string $subnet, ?GpsmapPollStat
 			$token = trim($ipout, '.');
 			$label = gpsmap_ipv6_prefix_label($token) ?? $token;
 
-			$artifactUrl  = $kmlDomain . $config['url_path'] . 'plugins/gpsmap/XML/' . rawurlencode($token);
+			$artifactUrl  = $config['url_path'] . 'plugins/gpsmap/gpsmap.php?action=artifact&file=' . rawurlencode($token);
 			$ipwriteout[] = '<a href="' . html_escape($config['url_path'] . 'plugins/gpsmap/gpsmap.php?subnet=' . rawurlencode($token)) . '">' . __('IP %s', html_escape($label), 'gpsmap') . '</a>-(<a href="' . html_escape($artifactUrl . '.xml') . '">X</a>-<a href="' . html_escape($artifactUrl . '.kml') . '">K</a>)<br/>';
 		}
 	}

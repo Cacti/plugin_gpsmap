@@ -45,9 +45,13 @@ switch (get_nfilter_request_var('action')) {
 
 		break;
 	case 'save':
-		gpsmap_save_template();
+		/* Cacti's CSRF check only covers POST, so a save must be a POST. */
+		if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+			gpsmap_save_template();
+		}
 
-		break;
+		header('Location: gpstemplates.php?header=false');
+		exit;
 	default:
 		top_header();
 		templates();

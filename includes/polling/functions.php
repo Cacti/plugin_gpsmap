@@ -843,17 +843,51 @@ function gpsmap_preserved_kml_placemarks(string $preemptive): string {
 		$name         = $marker->getAttribute('name');
 		$address      = $marker->getAttribute('address');
 		$availability = $marker->getAttribute('availability');
-		$placemarks .= '<Placemark>'
+		$placemarks .= gpsmap_kml_placemark_open($marker->getAttribute('id'))
 			. '<name>' . parseToXML($name) . '</name>'
 			. '<styleUrl>pushpin</styleUrl> '
-			. '<description>' . parseToXML($name) . PHP_EOL
-				. 'Availability: ' . parseToXML($availability) . PHP_EOL
-				. 'Address: ' . parseToXML($address) . '</description>'
+			. '<description>' . gpsmap_kml_description($name, $availability, $address) . '</description>'
 			. '<Point><coordinates>' . parseToXML($lng) . ',' . parseToXML($lat) . '</coordinates></Point>'
 			. '</Placemark>' . PHP_EOL;
 	}
 
 	return $placemarks;
+}
+
+/**
+ * Opens a KML `<Placemark>` element tagged with its Device id, so
+ * gpsmap_filter_artifact() can drop Placemarks for Devices the viewer may
+ * not see. Called from kmlcreation.php and
+ * gpsmap_preserved_kml_placemarks().
+ *
+ * @param int|string $device_id The Device (host) id.
+ *
+ * @return string The opening `<Placemark id="host-N">` tag.
+ */
+function gpsmap_kml_placemark_open(int|string $device_id): string {
+	return '<Placemark id="host-' . (int) $device_id . '">';
+}
+
+/**
+ * Builds a KML Placemark description. Google Earth renders a description
+ * as HTML, so each value is HTML-escaped before the whole text is
+ * XML-escaped; a Device description therefore shows as text rather than
+ * markup. Called from kmlcreation.php and
+ * gpsmap_preserved_kml_placemarks().
+ *
+ * @param string $name         The Device description.
+ * @param string $availability The Device availability method.
+ * @param string $address      The Device hostname or address.
+ *
+ * @return string The escaped description, ready to embed in
+ *                `<description>`.
+ */
+function gpsmap_kml_description(string $name, string $availability, string $address): string {
+	$html = static fn (string $value): string => htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+
+	return parseToXML($html($name) . PHP_EOL
+		. 'Availability: ' . $html($availability) . PHP_EOL
+		. 'Address: ' . $html($address));
 }
 
 /**

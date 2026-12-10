@@ -63,12 +63,10 @@ foreach ($hostArrays as $hostArray) {
 			$style = strtolower(substr($style, 6));
 		}
 
-		$kmldoc .= '<Placemark>'
+		$kmldoc .= gpsmap_kml_placemark_open($host->id)
 			. '<name>' . parseToXML($host->description) . '</name>'
 			. '<styleUrl>' . parseToXML($style) . '</styleUrl> '
-			. '<description>' . parseToXML($host->description) . PHP_EOL
-				. 'Availability: ' . $host->avail . PHP_EOL
-				. 'Address: ' . parseToXML($host->hostname) . '</description>'
+			. '<description>' . gpsmap_kml_description($host->description, $host->avail, $host->hostname) . '</description>'
 			. '<Point>'
 			. '<coordinates>' . parseToXML($host->long) . ',' . parseToXML($host->lat) . '</coordinates>'
 			. '</Point>'

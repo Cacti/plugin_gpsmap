@@ -204,14 +204,6 @@ function gpsmap_config_settings() {
 			'max_length'    => 100,
 			'size'          => 50
 		],
-		'gpsmap_geoloc' => [
-			'friendly_name' => __('Geolocation URL', 'gpsmap'),
-			'description'   => __('Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL.', 'gpsmap'),
-			'method'        => 'textbox',
-			'default'       => 'http://ipinfo.io/',
-			'max_length'    => 80,
-			'size'          => 40
-		],
 		'gpsmap_latitude' => [
 			'friendly_name' => __('Initial Latitude', 'gpsmap'),
 			'description'   => __('Defines the centering of the map', 'gpsmap'),
