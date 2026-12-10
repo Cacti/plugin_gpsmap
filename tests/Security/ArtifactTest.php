@@ -10,6 +10,12 @@
  * and KML documents and removes the Devices the viewer may not see.
  */
 
+if (!function_exists('get_allowed_devices')) {
+	function get_allowed_devices($sql_where = '', $sql_order = 'description', $sql_limit = '', &$total_rows = 0) {
+		return [['id' => '1']];
+	}
+}
+
 beforeAll(function () {
 	require_once __DIR__ . '/../../gpsmap_security.php';
 	require_once __DIR__ . '/../../includes/polling/functions.php';
@@ -71,5 +77,47 @@ describe('KML Placemarks', function () {
 		expect($description)->toContain('&amp;lt;img src=x onerror=alert(1)&amp;gt;');
 		expect($description)->toContain('Address: a&amp;amp;b');
 		expect($description)->not->toContain('<img');
+	});
+});
+
+describe('gpsmap_send_artifact', function () {
+	beforeEach(function () {
+		$this->savedBasePath = $GLOBALS['config']['base_path'];
+		gpsmap_test_use_tmp_root();
+
+		$xml = $GLOBALS['config']['base_path'] . '/plugins/gpsmap/XML/';
+		file_put_contents($xml . 'all.xml', '<?xml version="1.0"?><markers><marker id="1" /><marker id="2" /></markers>');
+		file_put_contents($xml . 'all.kml', '<?xml version="1.0"?><kml><Document><Placemark id="host-2"><name>b</name></Placemark></Document></kml>');
+	});
+
+	afterEach(function () {
+		$GLOBALS['config']['base_path'] = $this->savedBasePath;
+	});
+
+	$send = static function (string $filename): string {
+		ob_start();
+		gpsmap_send_artifact($filename);
+
+		return (string) ob_get_clean();
+	};
+
+	it('sends only the Devices the viewer may see', function () use ($send) {
+		$out = $send('all.xml');
+
+		expect($out)->toContain('id="1"');
+		expect($out)->not->toContain('id="2"');
+	});
+
+	it('sends a KML download filtered the same way', function () use ($send) {
+		$out = $send('all.kml');
+
+		expect($out)->toContain('<Document');
+		expect($out)->not->toContain('host-2');
+	});
+
+	it('sends nothing for a missing or invalid artifact', function () use ($send) {
+		expect($send('10.9.xml'))->toBe('');
+		expect($send('all-top.html'))->toBe('');
+		expect($send('../../../include/config.php'))->toBe('');
 	});
 });

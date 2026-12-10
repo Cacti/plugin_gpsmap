@@ -198,9 +198,13 @@ function gpsmap_allowed_device_ids(): array {
 function gpsmap_send_artifact(string $filename): void {
 	global $config;
 
-	$type = gpsmap_artifact_content_type($filename);
-	$path = $config['base_path'] . '/plugins/gpsmap/XML/' . $filename;
-	$body = ($type !== null && is_file($path)) ? file_get_contents($path) : false;
+	$type      = gpsmap_artifact_content_type($filename);
+	$directory = realpath($config['base_path'] . '/plugins/gpsmap/XML');
+
+	/* $filename already matched the artifact pattern; basename() and the
+	 * realpath() containment check keep the read inside XML/ regardless. */
+	$path = $directory === false ? false : realpath($directory . '/' . basename($filename));
+	$body = ($type !== null && $path !== false && dirname($path) === $directory && is_file($path)) ? file_get_contents($path) : false;
 	$body = is_string($body) ? gpsmap_filter_artifact($body, $filename, gpsmap_allowed_device_ids()) : null;
 
 	if ($body === null) {
