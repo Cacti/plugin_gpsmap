@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-28 16:05-0400\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Zulu\n"
@@ -135,14 +135,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "Ukhiye we-API we-Google Maps awudingeki kodwa uyanconywa kakhulu, thola ulwazi olwengeziwe ku-<a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>Amadokhumenti e-Google</a>."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "I-URL Yendawo Ye-Geo"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "Faka i-URL yesevisi yokubheka i-IP kuya ku-Geolocation. Ikheli le-IP ledivayisi ngayinye lizohlolwa ngokumelene nale sevisi yendawo uma lingasethwanga ukunquma i-Geolocation yamadivayisi. Ikheli le-IP lamadivayisi lizongezwa ekugcineni kwale URL."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "I-Latitude Yokuqala"
 
@@ -199,8 +191,8 @@ msgid "Tab Radius (Required)"
 msgstr "Irediyasi Yethebhu (Kuyadingeka)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "Ichaza irediyasi yokuhlanganisa amaphuzu abe munye. (okuzenzakalelayo: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -318,3 +310,11 @@ msgstr "I-ID Yeqembu"
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "Amaqembu achaza ukuthi yimaphi amadivayisi afakiwe kumbombo wokumboza. Kuzohlolwa ngenombolo yeqembu ledivayisi ye-AP. 0 ukukhubaza"
 
+#~ msgid "Geolocation URL"
+#~ msgstr "I-URL Yendawo Ye-Geo"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "Faka i-URL yesevisi yokubheka i-IP kuya ku-Geolocation. Ikheli le-IP ledivayisi ngayinye lizohlolwa ngokumelene nale sevisi yendawo uma lingasethwanga ukunquma i-Geolocation yamadivayisi. Ikheli le-IP lamadivayisi lizongezwa ekugcineni kwale URL."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "Ichaza irediyasi yokuhlanganisa amaphuzu abe munye. (okuzenzakalelayo: 0.0003)"
