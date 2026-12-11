@@ -24,6 +24,15 @@ require('./include/auth.php');
 require_once('./plugins/gpsmap/gpsmap_security.php');
 require_once('./plugins/gpsmap/includes/setup/show.php');
 require_once('./plugins/gpsmap/includes/setup/gpsmapinitial.php');
+
+/* The map's XML and the KML downloads are served here, behind the View Maps
+ * realm and the viewer's device permissions, instead of from XML/ directly. */
+if (get_nfilter_request_var('action') === 'artifact') {
+	gpsmap_send_artifact((string) get_nfilter_request_var('file'));
+
+	exit;
+}
+
 $body = '';
 
 general_header();
@@ -55,7 +64,9 @@ switch ($show) {
 		$fileLocation = './plugins/gpsmap/XML/' . $parameter . '-top.html';
 
 		if (file_exists($fileLocation)) {
-			print file_get_contents($fileLocation);
+			/* The menu is shared by every viewer; drop entries for Devices
+			 * this viewer may not see. */
+			print gpsmap_filter_navigation((string) file_get_contents($fileLocation), gpsmap_allowed_device_ids());
 		}
 
 		break;
@@ -64,6 +75,17 @@ switch ($show) {
 // ---------------------------------------------------------------
 
 if ($show != 'setup') { ?>
+	<script type='text/javascript' <?php print plugin_gpsmap_csp_nonce(); ?>>
+		/* The Google Maps API and the map scripts are only loaded in the head of
+		 * a full gpsmap.php page (gpsmap_page_head()), which also sets
+		 * gpsmapHeadLoaded.  Cacti's tab and link navigation inserts this page
+		 * into another page with AJAX, where they are missing, so load it fully.
+		 * A full load always sets the marker, so a blocked Google script cannot
+		 * cause a reload loop. */
+		if (typeof window.gpsmapHeadLoaded === 'undefined') {
+			document.location = <?php print json_encode($config['url_path'] . 'plugins/gpsmap/gpsmap.php?subnet=' . rawurlencode($parameter), JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_UNESCAPED_SLASHES); ?>;
+		}
+	</script>
 	<script type='text/javascript' <?php print plugin_gpsmap_csp_nonce(); ?>>
 		var initialLat      = <?php print is_finite((float) $initialLat) ? json_encode((float) $initialLat) : '0'; ?>;
 		var initialLng      = <?php print is_finite((float) $initialLong) ? json_encode((float) $initialLong) : '0'; ?>;
@@ -84,7 +106,7 @@ if ($show != 'setup') { ?>
 		gpsmap.enableWeather   = <?php print json_encode((string) $enableWeather, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_UNESCAPED_SLASHES); ?>;
 		gpsmap.coverageOverlay = <?php print json_encode((string) $coverageMap, JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_UNESCAPED_SLASHES); ?>;
 		gpsmap.markerArray     = [];
-		gpsmap.downloadURL     = <?php print json_encode($config['url_path'] . 'plugins/gpsmap/XML/' . $parameter . '.xml', JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_UNESCAPED_SLASHES); ?>;
+		gpsmap.downloadURL     = <?php print json_encode($config['url_path'] . 'plugins/gpsmap/gpsmap.php?action=artifact&file=' . rawurlencode($parameter . '.xml'), JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_UNESCAPED_SLASHES); ?>;
 		gpsmap.t_error         = <?php print is_finite((float) $terror) ? json_encode((float) $terror) : '0'; ?>;
 
 		<?php require_once('plugins/gpsmap/includes/icons.php'); ?>

@@ -440,9 +440,9 @@ function gpsmap_render_region(array $hostArrays, string $subnet, ?GpsmapPollStat
 
 	gpsmap_reset_devices($hostArrays);
 
-	$kmlDomain  = read_config_option('base_url');
 	$body       = '';
 	$iparray    = [];
+	$iphosts    = [];
 	$ipwriteout = [];
 	$is_all     = $subnet === 'all';
 	$is_v6      = str_starts_with($subnet, 'v6-');
@@ -466,12 +466,15 @@ function gpsmap_render_region(array $hostArrays, string $subnet, ?GpsmapPollStat
 				$child = gpsmap_ipv6_prefix_token($host->iprange, ($preempt + 1) * 16);
 
 				if ($preempt === 3) {
-					if (!in_array($host->iprange, $iparray, true)) {
-						$iparray[]    = $host->iprange;
-						$ipwriteout[] = '<a href="' . $config['url_path'] . 'graph_view.php?action=preview&amp;reset=1&amp;host_id=' . $host->id . '">' . __('IP %s', html_escape($host->iprange), 'gpsmap') . '</a><br/>';
+					/* One entry per Device; gpsmap_filter_navigation() keeps the first one
+					 * per address that the viewer may see. */
+					$ipwriteout[] = gpsmap_nav_item([$host->id], '<a href="' . $config['url_path'] . 'graph_view.php?action=preview&amp;reset=1&amp;host_id=' . $host->id . '">' . __('IP %s', html_escape($host->iprange), 'gpsmap') . '</a><br/>', $host->iprange);
+				} elseif ($child !== null) {
+					$iphosts[$child][] = $host->id;
+
+					if (!in_array($child, $iparray, true)) {
+						$iparray[] = $child;
 					}
-				} elseif ($child !== null && !in_array($child, $iparray, true)) {
-					$iparray[] = $child;
 				}
 
 				continue;
@@ -499,17 +502,18 @@ function gpsmap_render_region(array $hostArrays, string $subnet, ?GpsmapPollStat
 			}
 
 			if ($preempt == 3) {
-				/* Deepest level: link straight to the device's graphs.  The
-				 * guard has to test the same form that gets stored, otherwise
-				 * two Devices resolving to one address each emit a link. */
+				/* Deepest level: link straight to the device's graphs.  Devices
+				 * sharing an address each get an entry keyed by that address, and
+				 * gpsmap_filter_navigation() keeps the first one the viewer may see. */
 				$leaf = rtrim($child, '.');
 
-				if (!in_array($leaf, $iparray, true)) {
-					$iparray[]    = $leaf;
-					$ipwriteout[] = '<a href="' . $config['url_path'] . 'graph_view.php?action=preview&reset=1&host_id=' . $host->id . '">' . __('IP %s', $leaf, 'gpsmap') . '</a><br/>';
+				$ipwriteout[] = gpsmap_nav_item([$host->id], '<a href="' . $config['url_path'] . 'graph_view.php?action=preview&reset=1&host_id=' . $host->id . '">' . __('IP %s', $leaf, 'gpsmap') . '</a><br/>', $leaf);
+			} else {
+				$iphosts[$child][] = $host->id;
+
+				if (!in_array($child, $iparray, true)) {
+					$iparray[] = $child;
 				}
-			} elseif (!in_array($child, $iparray, true)) {
-				$iparray[] = $child;
 			}
 		}
 	}
@@ -520,13 +524,15 @@ function gpsmap_render_region(array $hostArrays, string $subnet, ?GpsmapPollStat
 			$token = trim($ipout, '.');
 			$label = gpsmap_ipv6_prefix_label($token) ?? $token;
 
-			$artifactUrl  = $kmlDomain . $config['url_path'] . 'plugins/gpsmap/XML/' . rawurlencode($token);
-			$ipwriteout[] = '<a href="' . html_escape($config['url_path'] . 'plugins/gpsmap/gpsmap.php?subnet=' . rawurlencode($token)) . '">' . __('IP %s', html_escape($label), 'gpsmap') . '</a>-(<a href="' . html_escape($artifactUrl . '.xml') . '">X</a>-<a href="' . html_escape($artifactUrl . '.kml') . '">K</a>)<br/>';
+			$artifactUrl  = $config['url_path'] . 'plugins/gpsmap/gpsmap.php?action=artifact&file=' . rawurlencode($token);
+			$ipwriteout[] = gpsmap_nav_item($iphosts[$ipout] ?? [], '<a href="' . html_escape($config['url_path'] . 'plugins/gpsmap/gpsmap.php?subnet=' . rawurlencode($token)) . '">' . __('IP %s', html_escape($label), 'gpsmap') . '</a>-(<a href="' . html_escape($artifactUrl . '.xml') . '">X</a>-<a href="' . html_escape($artifactUrl . '.kml') . '">K</a>)<br/>');
 		}
 	}
 
 	// print out the information we have gathered.
-	$body .= '<div id="gpstopmenu" style="overflow: auto; width:100%; ">';
+	/* data-gpsmap-nav marks a menu whose entries carry Device ids, so
+	 * gpsmap_filter_navigation() can tell it from one written by 2.x. */
+	$body .= '<div id="gpstopmenu" data-gpsmap-nav="1" style="overflow: auto; width:100%; ">';
 	$body .= '<div id="gpsnav" style="overflow:auto; float:left; position:relative;"><input type="button" class="gpsmapStartOver" value="' . __esc('Start Over', 'gpsmap') . '" />';
 	$body .= '<input type="button" class="print gpsmapPrint" alt="" value="' . __esc('Print', 'gpsmap') . '" />';
 	$body .= '</div>';
@@ -543,4 +549,24 @@ function gpsmap_render_region(array $hostArrays, string $subnet, ?GpsmapPollStat
 	$menu_written      = gpsmap_write_file($menu_path, $body);
 
 	return $documents_written && $menu_written;
+}
+
+/**
+ * Wraps one drill-down menu entry with the ids of the Devices it leads to,
+ * so gpsmap_filter_navigation() can drop entries a viewer has no Device in.
+ * Called from gpsmap_render_region().
+ *
+ * @param array<int|string> $device_ids The Devices under this entry.
+ * @param string            $html       The entry's escaped markup.
+ * @param string            $address    For a Device's graph link, its
+ *                                       address; entries sharing one are
+ *                                       reduced to one per viewer.
+ *
+ * @return string The wrapped entry.
+ */
+function gpsmap_nav_item(array $device_ids, string $html, string $address = ''): string {
+	$ids = array_values(array_unique(array_map('intval', $device_ids)));
+	$key = $address === '' ? '' : ' data-nav-address="' . html_escape($address) . '"';
+
+	return '<span class="gpsmapNavItem" data-host-ids="' . implode(',', $ids) . '"' . $key . '>' . $html . '</span>';
 }

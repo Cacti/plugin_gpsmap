@@ -97,61 +97,76 @@ function gpsmap_config_arrays() {
 
 /**
  * Hook implementation for Cacti's 'api_device_save' filter. Persists the
- * submitted GPS coverage flag and location/scheduling fields (latitude,
- * longitude, start/stop window, coverage radius, group number) onto the
+ * submitted GPS coverage flag and location fields (latitude, longitude,
+ * Access Point start/stop degrees and radius, group number) onto the
  * device being saved. Called by Cacti core via
  * api_plugin_hook('api_device_save', ...) before a device is saved.
  *
+ * Cacti calls sql_save() straight after this hook without checking
+ * is_error_message() again, so a value that fails validation is flagged
+ * on the form and left out of $save. sql_save() only updates the columns
+ * it is given, so the device keeps its stored value instead of the
+ * invalid one (which sql_save() would otherwise silently store as 0).
+ * Callers that do not post the Device edit form (CLI, Automation) leave
+ * the stored map settings untouched.
+ *
  * @param array $save The device values being saved.
  *
- * @return array The $save array with this plugin's GPS-related fields
- *               set from the request (or blanked/defaulted when not
- *               submitted).
+ * @return array The $save array with this plugin's validated fields set
+ *               from the request.
  */
 function gpsmap_api_device_save($save) {
-	if (isset_request_var('GPScoverage')) {
-		$save['GPScoverage'] = 'on';
-	} else {
-		$save['GPScoverage'] = 'off';
+	/* Only the Device edit form posts these fields. */
+	if (!isset_request_var('latitude')) {
+		return $save;
 	}
 
-	if (isset_request_var('latitude')) {
-		$save['latitude'] = form_input_validate(get_nfilter_request_var('latitude'), 'latitude', '', true, 3);
-	} else {
-		$save['latitude'] = form_input_validate('', 'latitude', '', true, 3);
-	}
+	$save['GPScoverage'] = isset_request_var('GPScoverage') ? 'on' : 'off';
 
-	if (isset_request_var('longitude')) {
-		$save['longitude'] = form_input_validate(get_nfilter_request_var('longitude'), 'longitude', '', true, 3);
-	} else {
-		$save['longitude'] = form_input_validate('', 'longitude', '', true, 3);
-	}
+	foreach (gpsmap_device_field_rules() as $field => $rule) {
+		/* start, stop and rdistance are only on the form for Access Points. */
+		if (!isset_request_var($field)) {
+			continue;
+		}
 
-	if (isset_request_var('start')) {
-		$save['start'] = form_input_validate(get_nfilter_request_var('start'), 'start', '', true, 3);
-	} else {
-		$save['start'] = form_input_validate('', 'start', '', true, 3);
-	}
+		$value = trim((string) get_nfilter_request_var($field));
 
-	if (isset_request_var('stop')) {
-		$save['stop'] = form_input_validate(get_nfilter_request_var('stop'), 'stop', '', true, 3);
-	} else {
-		$save['stop'] = form_input_validate('', 'stop', '', true, 3);
-	}
+		if ($value === '') {
+			$value = $rule['default'];
+		}
 
-	if (isset_request_var('rdistance')) {
-		$save['rdistance'] = form_input_validate(get_nfilter_request_var('rdistance'), 'distance', '', true, 3);
-	} else {
-		$save['rdistance'] = form_input_validate('', 'rdistance', '', true, 3);
-	}
+		form_input_validate($value, $field, $rule['regex'], false, 3);
 
-	if (isset_request_var('groupnum')) {
-		$save['groupnum'] = form_input_validate(get_nfilter_request_var('groupnum'), 'groupnum', '', true, 3);
-	} else {
-		$save['groupnum'] = form_input_validate('', 'groupnum', '', true, 3);
+		if (preg_match('/' . $rule['regex'] . '/', $value) === 1) {
+			$save[$field] = $value;
+		} else {
+			unset($save[$field]);
+		}
 	}
 
 	return $save;
+}
+
+/**
+ * Returns the validation pattern and empty-value default for each map
+ * field on the Device edit form. Called from gpsmap_api_device_save().
+ *
+ * @return array<string, array{regex: string, default: string}> The rules
+ *               keyed by request field name.
+ */
+function gpsmap_device_field_rules(): array {
+	$degrees  = '^(360|3[0-5][0-9]|[12][0-9][0-9]|[1-9]?[0-9])$';
+	/* A fraction may omit its leading zero (.5); a trailing point (5.) is refused. */
+	$fraction = '\.[0-9]+';
+
+	return [
+		'latitude'  => ['regex' => '^-?(90(\.0+)?|[1-8]?[0-9](\.[0-9]+)?|' . $fraction . ')$', 'default' => '0'],
+		'longitude' => ['regex' => '^-?(180(\.0+)?|(1[0-7][0-9]|[1-9]?[0-9])(\.[0-9]+)?|' . $fraction . ')$', 'default' => '0'],
+		'start'     => ['regex' => $degrees, 'default' => '0'],
+		'stop'      => ['regex' => $degrees, 'default' => '360'],
+		'rdistance' => ['regex' => '^([0-9]{1,4}(\.[0-9]+)?|' . $fraction . ')$', 'default' => '0'],
+		'groupnum'  => ['regex' => '^[0-9]{1,3}$', 'default' => '0'],
+	];
 }
 
 /**
@@ -190,14 +205,6 @@ function gpsmap_config_settings() {
 			'method'        => 'textbox',
 			'max_length'    => 100,
 			'size'          => 50
-		],
-		'gpsmap_geoloc' => [
-			'friendly_name' => __('Geolocation URL', 'gpsmap'),
-			'description'   => __('Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL.', 'gpsmap'),
-			'method'        => 'textbox',
-			'default'       => 'http://ipinfo.io/',
-			'max_length'    => 80,
-			'size'          => 40
 		],
 		'gpsmap_latitude' => [
 			'friendly_name' => __('Initial Latitude', 'gpsmap'),
@@ -253,7 +260,7 @@ function gpsmap_config_settings() {
 		],
 		'gpsmap_terror' => [
 			'friendly_name' => __('Tab Radius (Required)', 'gpsmap'),
-			'description'   => __('Defines radius to combine points into one. (default: 0.0003)', 'gpsmap'),
+			'description'   => __('Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)', 'gpsmap'),
 			'method'        => 'textbox',
 			'default'       => '.0003',
 			'max_length'    => 7,

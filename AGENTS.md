@@ -4,7 +4,7 @@
 
 When generating code for this repository:
 
-1. **Version Compatibility**: This is a Cacti plugin (`gpsmap`, version 2.1) targeting Cacti 1.2.15+
+1. **Version Compatibility**: This is a Cacti plugin (`gpsmap`, version 3.0) targeting Cacti 1.2.29+
 2. **Context Files**: Prioritize patterns and standards defined in this file (`AGENTS.md`)
 3. **Codebase Patterns**: When context files don't provide specific guidance, scan the codebase for established patterns
 4. **Architectural Consistency**: Maintain plugin-based architecture extending Cacti core
@@ -42,7 +42,7 @@ gpsmap/                  # Repository root (install to plugins/gpsmap/ in Cacti)
 ├── gpsmap.php           # Main map view page
 ├── gpsmap_security.php # Access/permission helpers
 ├── gpstemplates.php     # Map template administration
-├── print.php            # Print-friendly map view
+├── gpsmap_print.php     # Print-friendly map view (View Maps realm)
 ├── INFO                 # Plugin metadata (name, version, compat)
 ├── README.md
 └── setup.php            # Plugin install/uninstall/upgrade hooks
@@ -176,8 +176,10 @@ api_plugin_register_hook('gpsmap', 'page_head',              'gpsmap_page_head',
 
 
 api_plugin_register_realm('gpsmap', 'gpstemplates.php,gpstemplates_add.php', __('Configure Maps', 'gpsmap'), 1);
-api_plugin_register_realm('gpsmap', 'gpsmap.php', __('View Maps', 'gpsmap'), 1);
+api_plugin_register_realm('gpsmap', 'gpsmap.php,gpsmap_print.php', __('View Maps', 'gpsmap'), 1);
 ```
+
+Realms are registered by `gpsmap_setup_realms()`, which both install and `gpsmap_upgrade_database()` call. Every web entry point that loads `include/auth.php` must be listed in a realm: Cacti denies any page whose filename is in no realm, even to administrators. When you add a page, add it to the matching realm in `gpsmap_setup_realms()`; keep at least one existing file in the list so Cacti updates the existing realm (and its grants) instead of creating a new one.
 
 ### Poller Integration
 `gpsmap_poller_bottom()` (`includes/polling.php`) generates `XML/all.xml`, `XML/all.kml`, and `XML/all-top.html` from device latitude/longitude and status; the map page reads these static files instead of querying the database directly.

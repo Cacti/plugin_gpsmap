@@ -1,0 +1,11 @@
+# Map artifacts hold every mapped Device's name, address and status.  They are
+# served by gpsmap.php?action=artifact, which applies the View Maps realm and
+# the viewer's device permissions, so deny direct access.  nginx ignores this
+# file; see README.md for the equivalent location block.
+<IfModule mod_authz_core.c>
+	Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+	Order allow,deny
+	Deny from all
+</IfModule>

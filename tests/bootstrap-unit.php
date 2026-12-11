@@ -163,6 +163,12 @@ if (!function_exists('unregister_process')) {
 function gpsmap_stub_query($sql) {
 	$GLOBALS['gpsmap_stub_last_sql'] = $sql;
 
+	if (str_contains($sql, 'FROM plugin_realms')) {
+		return array_map(static function (array $realm): array {
+			return array('file' => $realm['file']);
+		}, $GLOBALS['gpsmap_stub_realms'] ?? array());
+	}
+
 	if (str_contains($sql, 'FROM `host` AS h')) {
 		$GLOBALS['gpsmap_stub_host_sql'] = $sql;
 
@@ -286,6 +292,28 @@ if (!function_exists('api_plugin_db_table_create')) {
 	}
 }
 
+if (!function_exists('api_plugin_register_hook')) {
+	function api_plugin_register_hook(...$args) {
+	}
+}
+
+/* Records each realm registration so tests can assert the realm file lists;
+ * gpsmap_stub_realm_store_fails simulates a registration that stores nothing. */
+if (!function_exists('api_plugin_register_realm')) {
+	function api_plugin_register_realm($plugin, $file, $display, $admin = true) {
+		if (empty($GLOBALS['gpsmap_stub_realm_store_fails'])) {
+			$GLOBALS['gpsmap_stub_realms'][] = array('plugin' => $plugin, 'file' => $file, 'display' => $display);
+		}
+	}
+}
+
+/* Returns the Devices in $GLOBALS['gpsmap_stub_allowed_devices'] (default: Device 1). */
+if (!function_exists('get_allowed_devices')) {
+	function get_allowed_devices($sql_where = '', $sql_order = 'description', $sql_limit = '', &$total_rows = 0, $user_id = 0, $device_id = 0) {
+		return $GLOBALS['gpsmap_stub_allowed_devices'] ?? array(array('id' => '1'));
+	}
+}
+
 if (!function_exists('read_config_option')) {
 	function read_config_option($name, $force = false) {
 		return $GLOBALS['gpsmap_stub_settings'][$name] ?? '';
@@ -403,7 +431,7 @@ if (!function_exists('get_request_var')) {
 
 if (!function_exists('get_nfilter_request_var')) {
 	function get_nfilter_request_var($name) {
-		return '';
+		return $_REQUEST[$name] ?? '';
 	}
 }
 

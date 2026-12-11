@@ -88,6 +88,219 @@ function gpsmap_artifact_temporary_filename_is_valid(string $filename): bool {
 }
 
 /**
+ * Returns the Content-Type gpsmap.php serves a map artifact with. Only
+ * the XML and KML documents are served this way; the drill-down menu
+ * (-top.html) is only ever included server-side by gpsmap.php.
+ *
+ * @param string $filename The artifact filename.
+ *
+ * @return string|null The Content-Type, or null when the file is not a
+ *                     servable artifact.
+ */
+function gpsmap_artifact_content_type(string $filename): ?string {
+	if (!gpsmap_artifact_filename_is_valid($filename)) {
+		return null;
+	}
+
+	if (str_ends_with($filename, '.xml')) {
+		return 'text/xml';
+	}
+
+	if (str_ends_with($filename, '.kml')) {
+		return 'application/vnd.google-earth.kml+xml';
+	}
+
+	return null;
+}
+
+/**
+ * Removes the markers (XML) or Placemarks (KML) of Devices the viewer may
+ * not see. The poller writes one document per subnet for every user, so
+ * Cacti's device permissions are applied when the document is served. An
+ * element without a recognisable Device id is removed too.
+ *
+ * @param string           $contents The artifact document.
+ * @param string           $filename The artifact filename, used to pick
+ *                                   the XML or KML element to filter.
+ * @param array<int, bool> $allowed  The Device ids the viewer may see,
+ *                                   as keys.
+ *
+ * @return string|null The filtered document, or null when it could not
+ *                     be parsed.
+ */
+function gpsmap_filter_artifact(string $contents, string $filename, array $allowed): ?string {
+	$doc = new DOMDocument();
+
+	if ($contents === '') {
+		return null;
+	}
+
+	$internal = libxml_use_internal_errors(true);
+	$loaded   = $doc->loadXML($contents, LIBXML_NONET);
+	libxml_clear_errors();
+	libxml_use_internal_errors($internal);
+
+	if (!$loaded) {
+		return null;
+	}
+
+	if (str_ends_with($filename, '.kml')) {
+		$tag     = 'Placemark';
+		$pattern = '/^host-([0-9]+)$/D';
+	} else {
+		$tag     = 'marker';
+		$pattern = '/^([0-9]+)$/D';
+	}
+
+	/* Copied first: removing nodes from a live NodeList skips siblings. */
+	foreach (iterator_to_array($doc->getElementsByTagName($tag)) as $node) {
+		if (preg_match($pattern, $node->getAttribute('id'), $matches) !== 1 || !isset($allowed[(int) $matches[1]])) {
+			$node->parentNode->removeChild($node);
+		}
+	}
+
+	$xml = $doc->saveXML();
+
+	return $xml === false ? null : $xml;
+}
+
+/**
+ * Returns the ids of the Devices the current user may see, using Cacti's
+ * device permissions. Called from gpsmap_send_artifact().
+ *
+ * @return array<int, bool> The allowed Device ids, as keys.
+ */
+function gpsmap_allowed_device_ids(): array {
+	/* -1 skips get_allowed_devices()'s row count, which this does not need. */
+	$total   = -1;
+	$allowed = [];
+
+	foreach (get_allowed_devices('', '', '', $total) as $device) {
+		$allowed[(int) $device['id']] = true;
+	}
+
+	return $allowed;
+}
+
+/**
+ * Sends a generated map artifact to an authenticated viewer. The XML
+ * directory is not meant to be reachable directly (see XML/.htaccess);
+ * gpsmap.php, which is in the View Maps realm, calls this for its
+ * 'artifact' action and the map fetches its markers through it.
+ *
+ * @param string $filename The requested artifact filename.
+ *
+ * @return void Sends the headers and document, or a 404 status.
+ *
+ * @global array $config Cacti global configuration array; used to locate
+ *                        the plugin's XML directory.
+ */
+function gpsmap_send_artifact(string $filename): void {
+	global $config;
+
+	$type      = gpsmap_artifact_content_type($filename);
+	$directory = realpath($config['base_path'] . '/plugins/gpsmap/XML');
+
+	/* $filename already matched the artifact pattern; basename() and the
+	 * realpath() containment check keep the read inside XML/ regardless. */
+	$path = $directory === false ? false : realpath($directory . '/' . basename($filename));
+	$body = ($type !== null && $path !== false && dirname($path) === $directory && is_file($path)) ? file_get_contents($path) : false;
+	$body = is_string($body) ? gpsmap_filter_artifact($body, $filename, gpsmap_allowed_device_ids()) : null;
+
+	if ($body === null) {
+		http_response_code(404);
+
+		return;
+	}
+
+	header('Content-Type: ' . $type . '; charset=UTF-8');
+	header('X-Content-Type-Options: nosniff');
+	header('Cache-Control: no-cache, no-store, must-revalidate');
+
+	if (str_ends_with($filename, '.kml')) {
+		header('Content-Disposition: attachment; filename="' . $filename . '"');
+	}
+
+	print $body;
+}
+
+/**
+ * Removes drill-down menu entries that lead only to Devices the viewer may
+ * not see. The poller writes one menu per subnet for every user and tags
+ * each entry with its Device ids (gpsmap_nav_item()). A menu without the
+ * data-gpsmap-nav marker, written by 2.x before the next poll, keeps only
+ * its Start Over and Print buttons. Any link outside a tagged entry is
+ * removed too.
+ *
+ * @param string           $html    The menu markup from a -top.html file.
+ * @param array<int, bool> $allowed The Device ids the viewer may see, as
+ *                                  keys.
+ *
+ * @return string The filtered menu, or '' when it could not be parsed.
+ */
+function gpsmap_filter_navigation(string $html, array $allowed): string {
+	if ($html === '') {
+		return '';
+	}
+
+	$doc      = new DOMDocument();
+	$internal = libxml_use_internal_errors(true);
+	$loaded   = $doc->loadHTML('<?xml encoding="UTF-8"?><div>' . $html . '</div>', LIBXML_NONET | LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+	libxml_clear_errors();
+	libxml_use_internal_errors($internal);
+
+	$xpath = new DOMXPath($doc);
+	$menu  = $loaded ? $xpath->query('//div[@id="gpstopmenu"]')->item(0) : null;
+
+	if (!$menu instanceof DOMElement) {
+		return '';
+	}
+
+	$tagged    = $menu->getAttribute('data-gpsmap-nav') === '1';
+	$addresses = [];
+
+	foreach (iterator_to_array($xpath->query('.//span[@class="gpsmapNavItem"]', $menu)) as $item) {
+		$visible = false;
+
+		foreach (explode(',', $item->getAttribute('data-host-ids')) as $id) {
+			if (ctype_digit($id) && isset($allowed[(int) $id])) {
+				$visible = true;
+
+				break;
+			}
+		}
+
+		/* Devices sharing an address have one entry each; keep the first the
+		 * viewer may see. */
+		$address = $item->getAttribute('data-nav-address');
+
+		if ($visible && $address !== '') {
+			$visible             = !isset($addresses[$address]);
+			$addresses[$address] = true;
+		}
+
+		if (!$tagged || !$visible) {
+			$item->parentNode->removeChild($item);
+
+			continue;
+		}
+
+		/* The Device ids are for this filter only; they would name Devices the
+		 * viewer may not see. */
+		$item->removeAttribute('data-host-ids');
+		$item->removeAttribute('data-nav-address');
+	}
+
+	foreach (iterator_to_array($xpath->query('.//a[not(ancestor::span[@class="gpsmapNavItem"])]', $menu)) as $link) {
+		$link->parentNode->removeChild($link);
+	}
+
+	$out = $doc->saveHTML($menu);
+
+	return $out === false ? '' : $out;
+}
+
+/**
  * Extracts the set of Map Template ids selected via 'chk_<id>' checkbox
  * fields in a submitted bulk-action form, validating that each suffix is
  * a positive integer before including it. Called from gpstemplates.php's

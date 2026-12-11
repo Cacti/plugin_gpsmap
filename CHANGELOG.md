@@ -1,27 +1,40 @@
 ## Changelog
---- develop ---
-* dev: Batch permission changes in plugin CI and fail the log check when the Cacti log is missing or unreadable. Remove unsupported Composer quality steps from the Cacti 1.2.x fixture.
-* issue#154: Scan nested plugin PHP directories recursively in `locales/build_gettext.sh` and `tests/bin/check-i18n-pot.php` instead of stopping at `-maxdepth 2`, regenerate `locales/po/cacti.pot` to include the 38 previously omitted strings from `includes/setup/settings.php` and `includes/polling/processregion.php`, pass the `'gpsmap'` text domain to the `'IP %s'` string in `includes/polling/processregion.php`, and remove orphan `locales/LC_MESSAGES/ka.mo`
-* dev: Run the CI poller with the shared runner group so RRD files and structured directories pass permission verification
-* security: Move the map region navigation's 'Start Over' and 'Print' buttons from inline `onclick` handlers to delegated jQuery bindings in `js/GPSMaps.js` (via `gpsmapStartOver`/`gpsmapPrint` classes) so the map no longer trips Cacti's Content-Security-Policy script-src-attr directive
-* dev: Replace the translation-template CI check that regenerated locales/po/cacti.pot and compared it with a diff-based gate (tests/bin/check-i18n-pot.php) requiring cacti.pot to be updated only when a pull request adds, removes, or modifies an i18n function call
-* refactor: Switch every file inclusion from include/include_once to require/require_once for fail-fast consistency (schema already lives in includes/setup/database.php via the plugin table API, so no schema changes were needed)
-* dev: Measure CI coverage with xdebug instead of pcov so the plugin's own sources are instrumented (pcov auto-scopes to the Composer root and skipped cacti/plugins/, leaving the patch-coverage gate with nothing to measure)
-* dev: Enforce patch coverage of changed lines in CI and remove the inert COMPOSER_ROOT_VERSION env from the Pest step
-* dev: Pin the CI database image and shared test dependencies, disable persisted checkout credentials, and limit workflow permissions and runtime
+
+--- 3.0 ---
+
+* security: Build the map's marker popups from text nodes instead of concatenated HTML, so a Device description, hostname or template name, including one set by Automation from SNMP, can no longer run script in a map viewer's browser
+* security: Serve the map's XML and KML through `gpsmap.php?action=artifact`, which requires the View Maps realm and removes Devices outside the viewer's Device permissions, remove drill-down menu entries that lead only to such Devices, and deny direct access to `XML/` with a shipped `.htaccess`; see the README for the equivalent nginx rule
+* security: Load the Cacti authentication bootstrap in the print and tower selection pages, which were reachable without a session (GHSA-598f-p2mf-m633)
+* security: Remove the unused OpenLayers code that loaded scripts from the compromised `cdn.polyfill.io` and the retired `cdn.rawgit.com`
+* security: Validate the `subnet` parameter before building an artifact path, preventing path traversal, JSON-encode the settings embedded in the map page's JavaScript, and URL-encode the Google Maps API key
+* security: Require POST, and so Cacti's CSRF token, to save a Map Template
+* security: HTML-escape the Device name, availability and address in KML Placemark descriptions, which Google Earth renders as HTML
+* security: Load the Google Maps API and the plugin's map scripts on the map page only instead of on every Cacti page; the map page reloads itself in full when Cacti opens it with AJAX
 * security: Add a version-safe CSP nonce (`plugin_gpsmap_csp_nonce()`) to every inline `<script>` tag, route the plugin's own external JavaScript through Cacti's `get_md5_include_js()` helper, and nonce the Google Maps API tag, so pages stay compatible with Cacti's Content-Security-Policy nonce enforcement while falling back cleanly on older Cacti releases that lack the `CactiSecureHeaders` class
-* issue: PHPStan level 8 typing pass - hardened parse_ini_file()/db_fetch_row_prepared() result narrowing across 3 unguarded plugin_gpsmap_version() callers, fixed html_start_box()/hex2bin() type mismatches
-* issue: Display Disabled Devices is inert, and a short write can publish a truncated artefact (PR #101)
-* issue#148: Calculate coverage distances correctly across the antimeridian
-* issue: Correct database include path in gpsmap_check_upgrade (PR #93)
-
-Documentation update (unreleased): Refresh README release/source compatibility,
-installation guidance and source-checked behavior.
-
---- 2.2 ---
-
+* security: Move the map region navigation's 'Start Over' and 'Print' buttons from inline `onclick` handlers to delegated jQuery bindings in `js/GPSMaps.js` (via `gpsmapStartOver`/`gpsmapPrint` classes) so the map no longer trips Cacti's Content-Security-Policy script-src-attr directive
 * issue#6, issue#104, issue#107, issue#109, issue#110: Refactor the poller for single-load dual-stack maps, asynchronous last-known-good DNS, thold-aware markers, and safe artifact pruning
-
+* issue#19: Encode XML with `htmlspecialchars()` instead of a double-encoding substitution chain, rename `calcMeters()` to `calcKm()` with a deprecated alias, migrate the misspelled `gpsmap_latutude` setting to `gpsmap_latitude`, and stop reading SNMP credentials from the `host` table on every poller cycle
+* issue#25: Validate the Device form's latitude, longitude, start and stop degrees, radius and group ID, and leave a value that fails validation out of the save so the stored value is kept instead of being saved as 0; Device saves that do not come from the Device form (CLI, Automation) no longer overwrite stored coordinates
+* issue#105: Scale the Tab Radius east-west window by latitude so nearby markers combine over the same ground distance everywhere, and describe the setting's unit
+* issue#148: Calculate coverage distances correctly across the antimeridian
+* issue#154: Scan nested plugin PHP directories recursively in `locales/build_gettext.sh` and `tests/bin/check-i18n-pot.php` instead of stopping at `-maxdepth 2`, regenerate `locales/po/cacti.pot` to include the 38 previously omitted strings from `includes/setup/settings.php` and `includes/polling/processregion.php`, pass the `'gpsmap'` text domain to the `'IP %s'` string in `includes/polling/processregion.php`, and remove orphan `locales/LC_MESSAGES/ka.mo`
+* issue: Rename `print.php` to `gpsmap_print.php` and register it in the View Maps realm; the authentication added for GHSA-598f-p2mf-m633 left the page in no realm, so Cacti denied the Print button to every user. Realms are now re-registered and read back on upgrade, keeping existing user and group grants; if a realm was not stored, install and upgrade leave the version unrecorded so the upgrade is retried
+* issue: Make Display Disabled Devices take effect, and stop a short write from publishing a truncated map artifact
+* issue: Correct the database include path in `gpsmap_check_upgrade()`
+* issue: Stop the browser caching the map page and icons
+* issue: Remove the unused Geolocation URL setting, which defaulted to a plain-HTTP third-party service, and its stored value
+* issue: PHPStan level 8 typing pass - hardened parse_ini_file()/db_fetch_row_prepared() result narrowing across 3 unguarded plugin_gpsmap_version() callers, fixed html_start_box()/hex2bin() type mismatches
+* issue: Use PHP 8.0 and 8.2 idioms, with the library and poller code under test
+* issue: Switch every file inclusion from include/include_once to require/require_once for fail-fast consistency
+* issue: Fix the inverted Hindi plural formula in the hi-IN catalog
+* issue: Rewrite the README around installation, configuration and troubleshooting, document the Content Security Policy settings the map requires, and align it with the source and published releases
+* issue: Run the CI poller with the shared runner group, batch permission changes, and fail the log check when the Cacti log is missing or unreadable
+* issue: Measure CI coverage with xdebug instead of pcov, enforce patch coverage of changed lines, and remove the inert COMPOSER_ROOT_VERSION env from the Pest step
+* issue: Pin the CI database image and shared test dependencies, disable persisted checkout credentials, limit workflow permissions and runtime, and test PHP 8.5 and 8.6
+* issue: Gate `cacti.pot` updates on a pull request's i18n changes instead of regenerating it, and validate translations and the POT file in CI
+* feature: Raise the minimum Cacti version from 1.1.17 to 1.2.29
+* feature: Add a root `manifest.json` and an upgrade-time file prune that removes moved or deleted files (such as the old `print.php`) and dev-only bundled files on a version change, refuses any path resolving outside the plugin directory, and logs anything it cannot remove
+* feature: Add Bosnian (bs-BA), Croatian (hr-HR), Serbian (sr-RS), Ukrainian (uk-UA) and 15 African language catalogs matching Cacti core
 --- 2.1 ---
 
 * issue: Add gpsmap_templates table index to be unique by device template

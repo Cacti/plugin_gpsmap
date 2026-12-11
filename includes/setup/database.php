@@ -103,7 +103,16 @@ function gpsmap_upgrade_database(string $old = '', bool $force = false): void {
 		}
 	}
 
+	/* The Geolocation URL setting was never used and is no longer offered. */
+	if (version_compare($old, '3.0', '<')) {
+		db_execute_prepared('DELETE FROM settings WHERE name = ?', ['gpsmap_geoloc']);
+	}
+
 	require_once($config['base_path'] . '/plugins/gpsmap/setup.php');
+
+	/* A realm the update failed to store leaves Print denied, so it gates the
+	 * recorded version like a failed migration. */
+	$ok = gpsmap_setup_realms() && $ok;
 
 	/* Recorded last, and only when every migration reported success.
 	 * gpsmap_check_upgrade() gates on this option, so writing it earlier would

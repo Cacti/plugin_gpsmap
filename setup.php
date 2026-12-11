@@ -62,12 +62,15 @@ function plugin_gpsmap_install() {
 	api_plugin_register_hook('gpsmap', 'poller_bottom',         'gpsmap_poller_bottom',        'includes/polling.php');
 	api_plugin_register_hook('gpsmap', 'page_head',             'gpsmap_page_head',            'setup.php');
 
-	api_plugin_register_realm('gpsmap', 'gpstemplates.php,gpstemplates_add.php',__('Configure Maps', 'gpsmap'), 1);
-	api_plugin_register_realm('gpsmap', 'gpsmap.php', __('View Maps', 'gpsmap'), 1);
+	/* Both gate the recorded version: leaving it unrecorded makes the next
+	 * page check run the upgrade, which retries the realms and the schema. */
+	$realms_ok = gpsmap_setup_realms();
 
 	require_once($config['base_path'] . '/plugins/gpsmap/includes/setup/database.php');
 
-	if (gpsmap_setup_database()) {
+	$schema_ok = gpsmap_setup_database();
+
+	if ($realms_ok && $schema_ok) {
 		$info = plugin_gpsmap_version();
 
 		if (empty($info['version'])) {
@@ -81,9 +84,44 @@ function plugin_gpsmap_install() {
 		if (db_execute_prepared('UPDATE plugin_config SET version = ? WHERE directory = ?', [$version, 'gpsmap'])) {
 			set_config_option('plugin_gpsmap_version', $version);
 		}
-	} else {
+	} elseif (!$schema_ok) {
 		cacti_log('ERROR: gpsmap installation could not create or verify the required database schema; correct the database error and retry from Plugin Management', false, 'GPSMAP');
 	}
+}
+
+/**
+ * Registers the plugin's two realms (Configure Maps, View Maps). Called
+ * from plugin_gpsmap_install() and gpsmap_upgrade_database(), so a page
+ * added to an existing realm joins it on upgrade. Cacti matches an
+ * existing realm on any of its listed files, so the realm keeps its id
+ * and every user and group grant survives the re-registration. The name
+ * must contain "setup": Cacti only accepts realm registration from
+ * install, upgrade or setup functions.
+ *
+ * @return bool True when every plugin page is listed in a stored realm.
+ */
+function gpsmap_setup_realms(): bool {
+	api_plugin_register_realm('gpsmap', 'gpstemplates.php,gpstemplates_add.php', __('Configure Maps', 'gpsmap'), 1);
+	api_plugin_register_realm('gpsmap', 'gpsmap.php,gpsmap_print.php', __('View Maps', 'gpsmap'), 1);
+
+	/* api_plugin_register_realm() reports nothing, so read back what was stored. */
+	$stored = [];
+
+	foreach (db_fetch_assoc_prepared('SELECT file FROM plugin_realms WHERE plugin = ?', ['gpsmap']) ?: [] as $realm) {
+		foreach (explode(',', (string) $realm['file']) as $file) {
+			$stored[trim($file)] = true;
+		}
+	}
+
+	foreach (['gpsmap.php', 'gpsmap_print.php', 'gpstemplates.php'] as $page) {
+		if (!isset($stored[$page])) {
+			cacti_log('ERROR: gpsmap realm registration did not store ' . $page . '; correct the database error and retry from Plugin Management', false, 'GPSMAP');
+
+			return false;
+		}
+	}
+
+	return true;
 }
 
 /**
@@ -209,7 +247,9 @@ function gpsmap_check_upgrade(bool $force = false) {
 /**
  * Hook implementation for Cacti's 'page_head' filter. Includes the
  * Google Maps JavaScript API (with the configured API key, when set) and
- * this plugin's GPSMaps.js/infobubble.js scripts on every page. Called by
+ * this plugin's GPSMaps.js/infobubble.js scripts on the map page only, so
+ * no other Cacti page runs third-party script. gpsmap.php reloads itself
+ * in full when Cacti loads it into another page with AJAX. Called by
  * Cacti core via api_plugin_hook('page_head', ...) while rendering the
  * page <head> section.
  *
@@ -221,7 +261,15 @@ function gpsmap_check_upgrade(bool $force = false) {
 function gpsmap_page_head() {
 	global $config;
 
+	if (basename(get_current_page()) !== 'gpsmap.php') {
+		return;
+	}
+
 	$apiKey = read_config_option('gpsmap_apikey');
+
+	/* gpsmap.php reloads itself in full when this marker is missing, which is
+	 * how it tells an AJAX insertion from a full page load. */
+	print "<script type='text/javascript' " . plugin_gpsmap_csp_nonce() . ">window.gpsmapHeadLoaded = true;</script>" . PHP_EOL;
 
 	print "<script type='text/javascript' " . plugin_gpsmap_csp_nonce() . " src='https://maps.googleapis.com/maps/api/js?" . (empty($apiKey) === false ? 'key=' . rawurlencode($apiKey) . '&amp;' : '') . "libraries=geometry'></script>" . PHP_EOL;
 	print get_md5_include_js('plugins/gpsmap/js/GPSMaps.js');

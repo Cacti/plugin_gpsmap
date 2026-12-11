@@ -190,7 +190,7 @@ it('region(): full poller pass, KML styles and preservation', function () use ($
 	assert_not_contains('region: skips 0.000 coords', 'id="4"',     $xml);
 	assert_not_contains('region: skips unresolvable', 'id="6"',     $xml);
 	assert_contains('region: kml document',          '<kml',        $kml);
-	assert_contains('region: kml placemark',         '<Placemark>', $kml);
+	assert_contains('region: kml placemark',         '<Placemark id="host-', $kml);
 	assert_contains('region: kml style for a plugin icon', '<styleUrl>Green</styleUrl>', $kml);
 	assert_contains('region: GoogleXxx maps to the builtin style', '<styleUrl>blue</styleUrl>', $kml);
 	assert_contains('region: top html nav',          'gpstopmenu',  $top);
@@ -217,7 +217,7 @@ it('region(): full poller pass, KML styles and preservation', function () use ($
 	gpsmap_write_file(gpsmap_xml_path('203.0.1', 'xml'),
 		'<markers><marker gpsmapPreservedAt="1" name="" address="" lat="1" lng="2" /></markers>');
 	$emptyLabelPlacemark = gpsmap_preserved_kml_placemarks('203.0.1');
-	assert_contains('kml: preserved marker with empty labels is retained', '<Placemark>', $emptyLabelPlacemark);
+	assert_contains('kml: preserved marker with empty labels is retained', '<Placemark id="host-0">', $emptyLabelPlacemark);
 	assert_contains('kml: preserved marker with empty labels keeps its coordinates',
 		'<coordinates>2,1</coordinates>', $emptyLabelPlacemark);
 
@@ -583,7 +583,11 @@ it('atomic writes: de-duplication, rollback, short writes and pruning', function
 	];
 	region('10.4.4.');
 	$deepest = file_get_contents($root . '/plugins/gpsmap/XML/10.4.4-top.html');
-	assert_equal('region: one link per address at the deepest level', 1, substr_count($deepest, 'graph_view.php'));
+	/* Each Device sharing the address is kept in the file; the served menu shows
+	 * one link per address. */
+	assert_equal('region: one entry per Device sharing an address', 2, substr_count($deepest, 'graph_view.php'));
+	assert_equal('region: one link per address at the deepest level', 1,
+		substr_count(gpsmap_filter_navigation($deepest, [11 => true, 12 => true]), 'graph_view.php'));
 
 	// Overwriting an existing artefact is the normal case: the poller rewrites the
 	// same names every cycle.
