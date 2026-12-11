@@ -466,10 +466,9 @@ function gpsmap_render_region(array $hostArrays, string $subnet, ?GpsmapPollStat
 				$child = gpsmap_ipv6_prefix_token($host->iprange, ($preempt + 1) * 16);
 
 				if ($preempt === 3) {
-					if (!in_array($host->iprange, $iparray, true)) {
-						$iparray[]    = $host->iprange;
-						$ipwriteout[] = gpsmap_nav_item([$host->id], '<a href="' . $config['url_path'] . 'graph_view.php?action=preview&amp;reset=1&amp;host_id=' . $host->id . '">' . __('IP %s', html_escape($host->iprange), 'gpsmap') . '</a><br/>');
-					}
+					/* One entry per Device; gpsmap_filter_navigation() keeps the first one
+					 * per address that the viewer may see. */
+					$ipwriteout[] = gpsmap_nav_item([$host->id], '<a href="' . $config['url_path'] . 'graph_view.php?action=preview&amp;reset=1&amp;host_id=' . $host->id . '">' . __('IP %s', html_escape($host->iprange), 'gpsmap') . '</a><br/>', $host->iprange);
 				} elseif ($child !== null) {
 					$iphosts[$child][] = $host->id;
 
@@ -503,15 +502,12 @@ function gpsmap_render_region(array $hostArrays, string $subnet, ?GpsmapPollStat
 			}
 
 			if ($preempt == 3) {
-				/* Deepest level: link straight to the device's graphs.  The
-				 * guard has to test the same form that gets stored, otherwise
-				 * two Devices resolving to one address each emit a link. */
+				/* Deepest level: link straight to the device's graphs.  Devices
+				 * sharing an address each get an entry keyed by that address, and
+				 * gpsmap_filter_navigation() keeps the first one the viewer may see. */
 				$leaf = rtrim($child, '.');
 
-				if (!in_array($leaf, $iparray, true)) {
-					$iparray[]    = $leaf;
-					$ipwriteout[] = gpsmap_nav_item([$host->id], '<a href="' . $config['url_path'] . 'graph_view.php?action=preview&reset=1&host_id=' . $host->id . '">' . __('IP %s', $leaf, 'gpsmap') . '</a><br/>');
-				}
+				$ipwriteout[] = gpsmap_nav_item([$host->id], '<a href="' . $config['url_path'] . 'graph_view.php?action=preview&reset=1&host_id=' . $host->id . '">' . __('IP %s', $leaf, 'gpsmap') . '</a><br/>', $leaf);
 			} else {
 				$iphosts[$child][] = $host->id;
 
@@ -562,11 +558,15 @@ function gpsmap_render_region(array $hostArrays, string $subnet, ?GpsmapPollStat
  *
  * @param array<int|string> $device_ids The Devices under this entry.
  * @param string            $html       The entry's escaped markup.
+ * @param string            $address    For a Device's graph link, its
+ *                                       address; entries sharing one are
+ *                                       reduced to one per viewer.
  *
  * @return string The wrapped entry.
  */
-function gpsmap_nav_item(array $device_ids, string $html): string {
+function gpsmap_nav_item(array $device_ids, string $html, string $address = ''): string {
 	$ids = array_values(array_unique(array_map('intval', $device_ids)));
+	$key = $address === '' ? '' : ' data-nav-address="' . html_escape($address) . '"';
 
-	return '<span class="gpsmapNavItem" data-host-ids="' . implode(',', $ids) . '">' . $html . '</span>';
+	return '<span class="gpsmapNavItem" data-host-ids="' . implode(',', $ids) . '"' . $key . '>' . $html . '</span>';
 }

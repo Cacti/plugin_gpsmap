@@ -583,7 +583,11 @@ it('atomic writes: de-duplication, rollback, short writes and pruning', function
 	];
 	region('10.4.4.');
 	$deepest = file_get_contents($root . '/plugins/gpsmap/XML/10.4.4-top.html');
-	assert_equal('region: one link per address at the deepest level', 1, substr_count($deepest, 'graph_view.php'));
+	/* Each Device sharing the address is kept in the file; the served menu shows
+	 * one link per address. */
+	assert_equal('region: one entry per Device sharing an address', 2, substr_count($deepest, 'graph_view.php'));
+	assert_equal('region: one link per address at the deepest level', 1,
+		substr_count(gpsmap_filter_navigation($deepest, [11 => true, 12 => true]), 'graph_view.php'));
 
 	// Overwriting an existing artefact is the normal case: the poller rewrites the
 	// same names every cycle.

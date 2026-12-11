@@ -148,6 +148,7 @@ describe('gpsmap_filter_navigation', function () {
 		expect($out)->not->toContain('stray');
 
 		expect(gpsmap_filter_navigation($menu, [3 => true]))->toContain('IP 10.9 é');
+		expect($out)->not->toContain('data-host-ids');
 	});
 
 	it('keeps only the buttons of a menu written before 3.0', function () use ($menu) {
@@ -161,4 +162,22 @@ describe('gpsmap_filter_navigation', function () {
 		expect(gpsmap_filter_navigation('', [1 => true]))->toBe('');
 		expect(gpsmap_filter_navigation('<p>x</p>', [1 => true]))->toBe('');
 	});
+});
+
+it('keeps the first permitted entry for a shared address', function () {
+	$menu = '<div id="gpstopmenu" data-gpsmap-nav="1"><div id="iplevels">'
+		. '<span class="gpsmapNavItem" data-host-ids="1" data-nav-address="10.0.0.1"><a href="graph_view.php?host_id=1">IP 10.0.0.1</a></span>'
+		. '<span class="gpsmapNavItem" data-host-ids="2" data-nav-address="10.0.0.1"><a href="graph_view.php?host_id=2">IP 10.0.0.1</a></span>'
+		. '</div></div>';
+
+	$only2 = gpsmap_filter_navigation($menu, [2 => true]);
+
+	expect($only2)->toContain('host_id=2"');
+	expect($only2)->not->toContain('host_id=1"');
+	expect($only2)->not->toContain('data-nav-address');
+
+	$both = gpsmap_filter_navigation($menu, [1 => true, 2 => true]);
+
+	expect($both)->toContain('host_id=1"');
+	expect($both)->not->toContain('host_id=2"');
 });

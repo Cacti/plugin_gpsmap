@@ -256,7 +256,8 @@ function gpsmap_filter_navigation(string $html, array $allowed): string {
 		return '';
 	}
 
-	$tagged = $menu->getAttribute('data-gpsmap-nav') === '1';
+	$tagged    = $menu->getAttribute('data-gpsmap-nav') === '1';
+	$addresses = [];
 
 	foreach (iterator_to_array($xpath->query('.//span[@class="gpsmapNavItem"]', $menu)) as $item) {
 		$visible = false;
@@ -269,9 +270,25 @@ function gpsmap_filter_navigation(string $html, array $allowed): string {
 			}
 		}
 
+		/* Devices sharing an address have one entry each; keep the first the
+		 * viewer may see. */
+		$address = $item->getAttribute('data-nav-address');
+
+		if ($visible && $address !== '') {
+			$visible             = !isset($addresses[$address]);
+			$addresses[$address] = true;
+		}
+
 		if (!$tagged || !$visible) {
 			$item->parentNode->removeChild($item);
+
+			continue;
 		}
+
+		/* The Device ids are for this filter only; they would name Devices the
+		 * viewer may not see. */
+		$item->removeAttribute('data-host-ids');
+		$item->removeAttribute('data-nav-address');
 	}
 
 	foreach (iterator_to_array($xpath->query('.//a[not(ancestor::span[@class="gpsmapNavItem"])]', $menu)) as $link) {
