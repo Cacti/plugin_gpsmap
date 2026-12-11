@@ -50,4 +50,22 @@ it('links each device at the deepest region level', function () {
 	$menu = file_get_contents($root . '/plugins/gpsmap/XML/10.1.2-top.html');
 
 	expect($menu)->toContain('graph_view.php?action=preview&reset=1&host_id=5">IP 10.1.2.3</a>');
+	expect($menu)->toContain('data-gpsmap-nav="1"');
+	expect($menu)->toContain('<span class="gpsmapNavItem" data-host-ids="5">');
+});
+
+it('tags each subnet entry with the Devices under it', function () {
+	gpsmap_test_use_tmp_root();
+	$root = gpsmap_test_tmpdir();
+
+	$a = new host('5', '10', '1.0', '2.0', '10.1.2.3', 'A', 'a', 0, '99', '3', '1', 'on', 'Green.png', 'Red.png', 'Yellow.png', '0', '360', '1');
+	$b = new host('6', '10', '1.0', '2.0', '10.1.9.3', 'B', 'b', 0, '99', '3', '1', 'on', 'Green.png', 'Red.png', 'Yellow.png', '0', '360', '1');
+	$c = new host('7', '10', '1.0', '2.0', '10.1.2.4', 'C', 'c', 0, '99', '3', '1', 'on', 'Green.png', 'Red.png', 'Yellow.png', '0', '360', '1');
+
+	expect(gpsmap_render_region([[], [$a, $b, $c]], '10.1'))->toBeTrue();
+
+	$menu = file_get_contents($root . '/plugins/gpsmap/XML/10.1-top.html');
+
+	expect($menu)->toMatch('#data-host-ids="5,7"><a href="[^"]*gpsmap\.php\?subnet=10\.1\.2"#');
+	expect($menu)->toMatch('#data-host-ids="6"><a href="[^"]*gpsmap\.php\?subnet=10\.1\.9"#');
 });

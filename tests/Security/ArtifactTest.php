@@ -130,3 +130,35 @@ it('rebuilds preserved Placemarks with their Device id and an escaped descriptio
 	expect($kml)->toContain('<Placemark id="host-5">');
 	expect($kml)->toContain('<description>&amp;lt;b&amp;gt;x');
 });
+
+describe('gpsmap_filter_navigation', function () {
+	$menu = '<div id="gpstopmenu" data-gpsmap-nav="1"><div id="gpsnav"><input type="button" class="gpsmapStartOver" value="Start Over" /></div>'
+		. '<div id="iplevels"><span class="gpsmapNavItem" data-host-ids="1"><a href="graph_view.php?host_id=1">IP 10.0.0.1</a><br/></span>'
+		. '<span class="gpsmapNavItem" data-host-ids="2,3"><a href="gpsmap.php?subnet=10.9">IP 10.9 é</a><br/></span>'
+		. '<span class="gpsmapNavItem" data-host-ids=""><a href="gpsmap.php?subnet=10.8">IP 10.8</a></span>'
+		. '<a href="gpsmap.php?subnet=10.7">stray</a></div></div>';
+
+	it('keeps only entries that lead to a Device the viewer may see', function () use ($menu) {
+		$out = gpsmap_filter_navigation($menu, [1 => true]);
+
+		expect($out)->toContain('IP 10.0.0.1');
+		expect($out)->toContain('gpsmapStartOver');
+		expect($out)->not->toContain('10.9');
+		expect($out)->not->toContain('10.8');
+		expect($out)->not->toContain('stray');
+
+		expect(gpsmap_filter_navigation($menu, [3 => true]))->toContain('IP 10.9 é');
+	});
+
+	it('keeps only the buttons of a menu written before 3.0', function () use ($menu) {
+		$out = gpsmap_filter_navigation(str_replace(' data-gpsmap-nav="1"', '', $menu), [1 => true, 2 => true]);
+
+		expect($out)->toContain('gpsmapStartOver');
+		expect($out)->not->toContain('<a ');
+	});
+
+	it('returns nothing for markup without the menu', function () {
+		expect(gpsmap_filter_navigation('', [1 => true]))->toBe('');
+		expect(gpsmap_filter_navigation('<p>x</p>', [1 => true]))->toBe('');
+	});
+});

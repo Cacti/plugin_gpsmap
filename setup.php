@@ -94,11 +94,30 @@ function plugin_gpsmap_install() {
  * must contain "setup": Cacti only accepts realm registration from
  * install, upgrade or setup functions.
  *
- * @return void
+ * @return bool True when every plugin page is listed in a stored realm.
  */
-function gpsmap_setup_realms(): void {
+function gpsmap_setup_realms(): bool {
 	api_plugin_register_realm('gpsmap', 'gpstemplates.php,gpstemplates_add.php', __('Configure Maps', 'gpsmap'), 1);
 	api_plugin_register_realm('gpsmap', 'gpsmap.php,gpsmap_print.php', __('View Maps', 'gpsmap'), 1);
+
+	/* api_plugin_register_realm() reports nothing, so read back what was stored. */
+	$stored = [];
+
+	foreach (db_fetch_assoc_prepared('SELECT file FROM plugin_realms WHERE plugin = ?', ['gpsmap']) ?: [] as $realm) {
+		foreach (explode(',', (string) $realm['file']) as $file) {
+			$stored[trim($file)] = true;
+		}
+	}
+
+	foreach (['gpsmap.php', 'gpsmap_print.php', 'gpstemplates.php'] as $page) {
+		if (!isset($stored[$page])) {
+			cacti_log('ERROR: gpsmap realm registration did not store ' . $page . '; correct the database error and retry from Plugin Management', false, 'GPSMAP');
+
+			return false;
+		}
+	}
+
+	return true;
 }
 
 /**

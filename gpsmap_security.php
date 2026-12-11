@@ -225,6 +225,65 @@ function gpsmap_send_artifact(string $filename): void {
 }
 
 /**
+ * Removes drill-down menu entries that lead only to Devices the viewer may
+ * not see. The poller writes one menu per subnet for every user and tags
+ * each entry with its Device ids (gpsmap_nav_item()). A menu without the
+ * data-gpsmap-nav marker, written by 2.x before the next poll, keeps only
+ * its Start Over and Print buttons. Any link outside a tagged entry is
+ * removed too.
+ *
+ * @param string           $html    The menu markup from a -top.html file.
+ * @param array<int, bool> $allowed The Device ids the viewer may see, as
+ *                                  keys.
+ *
+ * @return string The filtered menu, or '' when it could not be parsed.
+ */
+function gpsmap_filter_navigation(string $html, array $allowed): string {
+	if ($html === '') {
+		return '';
+	}
+
+	$doc      = new DOMDocument();
+	$internal = libxml_use_internal_errors(true);
+	$loaded   = $doc->loadHTML('<?xml encoding="UTF-8"?><div>' . $html . '</div>', LIBXML_NONET | LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+	libxml_clear_errors();
+	libxml_use_internal_errors($internal);
+
+	$xpath = new DOMXPath($doc);
+	$menu  = $loaded ? $xpath->query('//div[@id="gpstopmenu"]')->item(0) : null;
+
+	if (!$menu instanceof DOMElement) {
+		return '';
+	}
+
+	$tagged = $menu->getAttribute('data-gpsmap-nav') === '1';
+
+	foreach (iterator_to_array($xpath->query('.//span[@class="gpsmapNavItem"]', $menu)) as $item) {
+		$visible = false;
+
+		foreach (explode(',', $item->getAttribute('data-host-ids')) as $id) {
+			if (ctype_digit($id) && isset($allowed[(int) $id])) {
+				$visible = true;
+
+				break;
+			}
+		}
+
+		if (!$tagged || !$visible) {
+			$item->parentNode->removeChild($item);
+		}
+	}
+
+	foreach (iterator_to_array($xpath->query('.//a[not(ancestor::span[@class="gpsmapNavItem"])]', $menu)) as $link) {
+		$link->parentNode->removeChild($link);
+	}
+
+	$out = $doc->saveHTML($menu);
+
+	return $out === false ? '' : $out;
+}
+
+/**
  * Extracts the set of Map Template ids selected via 'chk_<id>' checkbox
  * fields in a submitted bulk-action form, validating that each suffix is
  * a positive integer before including it. Called from gpstemplates.php's

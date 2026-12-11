@@ -3,7 +3,7 @@
 --- 3.0 ---
 
 * security: Build the map's marker popups from text nodes instead of concatenated HTML, so a Device description, hostname or template name, including one set by Automation from SNMP, can no longer run script in a map viewer's browser
-* security: Serve the map's XML and KML through `gpsmap.php?action=artifact`, which requires the View Maps realm and removes Devices outside the viewer's Device permissions, and deny direct access to `XML/` with a shipped `.htaccess`; see the README for the equivalent nginx rule
+* security: Serve the map's XML and KML through `gpsmap.php?action=artifact`, which requires the View Maps realm and removes Devices outside the viewer's Device permissions, remove drill-down menu entries that lead only to such Devices, and deny direct access to `XML/` with a shipped `.htaccess`; see the README for the equivalent nginx rule
 * security: Load the Cacti authentication bootstrap in the print and tower selection pages, which were reachable without a session (GHSA-598f-p2mf-m633)
 * security: Remove the unused OpenLayers code that loaded scripts from the compromised `cdn.polyfill.io` and the retired `cdn.rawgit.com`
 * security: Validate the `subnet` parameter before building an artifact path, preventing path traversal, JSON-encode the settings embedded in the map page's JavaScript, and URL-encode the Google Maps API key
@@ -18,7 +18,7 @@
 * issue#105: Scale the Tab Radius east-west window by latitude so nearby markers combine over the same ground distance everywhere, and describe the setting's unit
 * issue#148: Calculate coverage distances correctly across the antimeridian
 * issue#154: Scan nested plugin PHP directories recursively in `locales/build_gettext.sh` and `tests/bin/check-i18n-pot.php` instead of stopping at `-maxdepth 2`, regenerate `locales/po/cacti.pot` to include the 38 previously omitted strings from `includes/setup/settings.php` and `includes/polling/processregion.php`, pass the `'gpsmap'` text domain to the `'IP %s'` string in `includes/polling/processregion.php`, and remove orphan `locales/LC_MESSAGES/ka.mo`
-* issue: Rename `print.php` to `gpsmap_print.php` and register it in the View Maps realm; the authentication added for GHSA-598f-p2mf-m633 left the page in no realm, so Cacti denied the Print button to every user. Realms are now re-registered on upgrade, keeping existing user and group grants
+* issue: Rename `print.php` to `gpsmap_print.php` and register it in the View Maps realm; the authentication added for GHSA-598f-p2mf-m633 left the page in no realm, so Cacti denied the Print button to every user. Realms are now re-registered and read back on upgrade, keeping existing user and group grants; the upgrade is retried if a realm was not stored
 * issue: Make Display Disabled Devices take effect, and stop a short write from publishing a truncated map artifact
 * issue: Correct the database include path in `gpsmap_check_upgrade()`
 * issue: Stop the browser caching the map page and icons

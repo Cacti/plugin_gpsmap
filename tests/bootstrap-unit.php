@@ -163,6 +163,12 @@ if (!function_exists('unregister_process')) {
 function gpsmap_stub_query($sql) {
 	$GLOBALS['gpsmap_stub_last_sql'] = $sql;
 
+	if (str_contains($sql, 'FROM plugin_realms')) {
+		return array_map(static function (array $realm): array {
+			return array('file' => $realm['file']);
+		}, $GLOBALS['gpsmap_stub_realms'] ?? array());
+	}
+
 	if (str_contains($sql, 'FROM `host` AS h')) {
 		$GLOBALS['gpsmap_stub_host_sql'] = $sql;
 
@@ -291,10 +297,13 @@ if (!function_exists('api_plugin_register_hook')) {
 	}
 }
 
-/* Records each realm registration so tests can assert the realm file lists. */
+/* Records each realm registration so tests can assert the realm file lists;
+ * gpsmap_stub_realm_store_fails simulates a registration that stores nothing. */
 if (!function_exists('api_plugin_register_realm')) {
 	function api_plugin_register_realm($plugin, $file, $display, $admin = true) {
-		$GLOBALS['gpsmap_stub_realms'][] = array('plugin' => $plugin, 'file' => $file, 'display' => $display);
+		if (empty($GLOBALS['gpsmap_stub_realm_store_fails'])) {
+			$GLOBALS['gpsmap_stub_realms'][] = array('plugin' => $plugin, 'file' => $file, 'display' => $display);
+		}
 	}
 }
 

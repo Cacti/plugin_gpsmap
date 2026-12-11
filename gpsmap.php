@@ -64,7 +64,9 @@ switch ($show) {
 		$fileLocation = './plugins/gpsmap/XML/' . $parameter . '-top.html';
 
 		if (file_exists($fileLocation)) {
-			print file_get_contents($fileLocation);
+			/* The menu is shared by every viewer; drop entries for Devices
+			 * this viewer may not see. */
+			print gpsmap_filter_navigation((string) file_get_contents($fileLocation), gpsmap_allowed_device_ids());
 		}
 
 		break;

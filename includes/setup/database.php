@@ -110,7 +110,9 @@ function gpsmap_upgrade_database(string $old = '', bool $force = false): void {
 
 	require_once($config['base_path'] . '/plugins/gpsmap/setup.php');
 
-	gpsmap_setup_realms();
+	/* A realm the update failed to store leaves Print denied, so it gates the
+	 * recorded version like a failed migration. */
+	$ok = gpsmap_setup_realms() && $ok;
 
 	/* Recorded last, and only when every migration reported success.
 	 * gpsmap_check_upgrade() gates on this option, so writing it earlier would

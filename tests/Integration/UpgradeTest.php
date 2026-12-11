@@ -126,12 +126,6 @@ it('exercises the plugin install and upgrade lifecycle', function () {
 		return true;
 	}
 
-	function api_plugin_register_hook(...$args) {
-	}
-
-	function api_plugin_register_realm(...$args) {
-	}
-
 	function get_current_page() {
 		return $GLOBALS['gpsmap_stub_current_page'] ?? 'gpsmap.php';
 	}
@@ -258,6 +252,23 @@ it('exercises the plugin install and upgrade lifecycle', function () {
 	$GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_upgrade_retry_after'] = '0';
 	gpsmap_upgrade_database('');
 	assert_equal('upgrade: a successful migration records the version',
+		$info['version'], read_config_option('plugin_gpsmap_version', true));
+
+	/* A realm update that stores nothing leaves Print denied, so it must not
+	 * record the version either. */
+	$GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_version']             = '';
+	$GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_upgrade_retry_after'] = '0';
+	$GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_upgrade_failures']    = '0';
+	$GLOBALS['gpsmap_stub_realms']                                        = [];
+	$GLOBALS['gpsmap_stub_realm_store_fails']                             = true;
+	gpsmap_upgrade_database('2.2');
+	unset($GLOBALS['gpsmap_stub_realm_store_fails']);
+	assert_equal('upgrade: an unstored realm leaves the version unrecorded', '',
+		(string) read_config_option('plugin_gpsmap_version', true));
+	$GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_upgrade_retry_after'] = '0';
+	$GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_upgrade_failures']    = '0';
+	gpsmap_upgrade_database('2.2');
+	assert_equal('upgrade: a stored realm lets the retry record the version',
 		$info['version'], read_config_option('plugin_gpsmap_version', true));
 
 	/* A failed migration must back off rather than retry from every page view, and
