@@ -80,4 +80,11 @@ it('tags IPv6 subnet entries with the Devices under them', function () {
 	expect(gpsmap_render_region([[], [$a, $b]], 'all'))->toBeTrue();
 
 	expect(file_get_contents($root . '/plugins/gpsmap/XML/all-top.html'))->toContain('data-host-ids="8,9"');
+
+	expect(gpsmap_render_region([[], [$a, $b]], 'v6-48-20010db80000'))->toBeTrue();
+
+	$leaf = file_get_contents($root . '/plugins/gpsmap/XML/v6-48-20010db80000-top.html');
+
+	expect($leaf)->toContain('<span class="gpsmapNavItem" data-host-ids="8">');
+	expect($leaf)->toContain('<span class="gpsmapNavItem" data-host-ids="9">');
 });
