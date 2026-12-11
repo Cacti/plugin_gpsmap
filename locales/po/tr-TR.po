@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-09-28 16:05-0400\nPO-Revision-Date: 2026-11-26 05:54+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Turkish <https://translate.cacti.net/projects/cacti/gpsmaps/tr/>\nLanguage: tr-TR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: Cacti\n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
+"PO-Revision-Date: 2026-11-26 05:54+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Turkish <https://translate.cacti.net/projects/cacti/gpsmaps/tr/>\n"
+"Language: tr-TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: gpsmap.php
 msgid "Please make sure to properly configure Maps first under Settings > Maps"
@@ -124,14 +136,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "Google Maps API Anahtarı zorunlu değildir ancak kesinlikle önerilir; daha fazla bilgi için <a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>Google Belgeleri</a> sayfasına bakın."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "Coğrafi Konum URL'si"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "IP'den Coğrafi Konum arama hizmetinin URL'sini girin. Cihazın coğrafi konumu ayarlanmamışsa, her cihazın IP adresi cihazların Coğrafi Konumunu belirlemek için bu konum hizmetine göre test edilecektir. Cihazın IP adresi bu URL'nin sonuna eklenecektir."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "Başlangıç Enlemi"
 
@@ -188,8 +192,8 @@ msgid "Tab Radius (Required)"
 msgstr "Sekme Yarıçapı (Gerekli)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "Noktaları tek bir noktada birleştirmek için yarıçapı tanımlar. (varsayılan: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -306,3 +310,12 @@ msgstr "Grup ID"
 #: setup.php
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "Gruplar, kapsama katmanına hangi cihazların dahil edileceğini tanımlar. AP cihaz grup numarasına göre kontrol edilecektir. Devre dışı bırakmak için 0 girin"
+
+#~ msgid "Geolocation URL"
+#~ msgstr "Coğrafi Konum URL'si"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "IP'den Coğrafi Konum arama hizmetinin URL'sini girin. Cihazın coğrafi konumu ayarlanmamışsa, her cihazın IP adresi cihazların Coğrafi Konumunu belirlemek için bu konum hizmetine göre test edilecektir. Cihazın IP adresi bu URL'nin sonuna eklenecektir."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "Noktaları tek bir noktada birleştirmek için yarıçapı tanımlar. (varsayılan: 0.0003)"
