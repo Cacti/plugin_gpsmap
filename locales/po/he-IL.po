@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-09-28 16:05-0400\nPO-Revision-Date: 2026-11-26 00:18+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Hebrew (Israel) <https://translate.cacti.net/projects/cacti/gpsmaps/he_IL/>\nLanguage: he-IL\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3));\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: Cacti\n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
+"PO-Revision-Date: 2026-11-26 00:18+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Hebrew (Israel) <https://translate.cacti.net/projects/cacti/gpsmaps/he_IL/>\n"
+"Language: he-IL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && n % 10 == 0) ? 2 : 3));\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: gpsmap.php
 msgid "Please make sure to properly configure Maps first under Settings > Maps"
@@ -124,14 +136,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "מפתח API של Google Maps אינו חובה אך מומלץ מאוד; למידע נוסף עיין ב-<a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>תיעוד Google</a>."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "כתובת URL לאיתור מיקום גאוגרפי"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "הזן את כתובת ה-URL של שירות איתור המיקום הגאוגרפי לפי IP. כתובת ה-IP של כל התקן תיבדק מול שירות מיקום זה אם לא הוגדרה כדי לקבוע את המיקום הגאוגרפי של ההתקן. כתובת ה-IP של ההתקן תצורף לסוף כתובת URL זו."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "קו רוחב התחלתי"
 
@@ -188,8 +192,8 @@ msgid "Tab Radius (Required)"
 msgstr "רדיוס לשונית (חובה)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "מגדיר רדיוס לאיחוד נקודות לאחת. (ברירת מחדל: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -306,3 +310,12 @@ msgstr "מזהה הקבוצה"
 #: setup.php
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "קבוצות מגדירות אילו התקנים נכללים בשכבת הכיסוי. ייבדק מול מספר קבוצת ההתקנים של נקודת הגישה (AP). 0 להשבתה"
+
+#~ msgid "Geolocation URL"
+#~ msgstr "כתובת URL לאיתור מיקום גאוגרפי"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "הזן את כתובת ה-URL של שירות איתור המיקום הגאוגרפי לפי IP. כתובת ה-IP של כל התקן תיבדק מול שירות מיקום זה אם לא הוגדרה כדי לקבוע את המיקום הגאוגרפי של ההתקן. כתובת ה-IP של ההתקן תצורף לסוף כתובת URL זו."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "מגדיר רדיוס לאיחוד נקודות לאחת. (ברירת מחדל: 0.0003)"
