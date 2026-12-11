@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-28 16:05-0400\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Swahili\n"
@@ -135,14 +135,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "Ufunguo wa API ya Google Maps hauhitajiki lakini unapendekezwa sana, pata maelezo zaidi katika <a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>Nyaraka za Google</a>."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "URL ya Eneo la Kijiografia"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "Ingiza URL ya huduma ya kutafuta Eneo la Kijiografia kutoka kwa IP.  Anwani ya IP ya kila kifaa itajaribiwa dhidi ya huduma hii ya eneo ikiwa haijawekwa ili kubaini Eneo la Kijiografia la kifaa.  Anwani ya IP ya kifaa itaongezwa mwishoni mwa URL hii."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "Latitudo ya Awali"
 
@@ -199,8 +191,8 @@ msgid "Tab Radius (Required)"
 msgstr "Nusu Kipenyo cha Kichupo (Inahitajika)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "Hubainisha nusu-kipenyo cha kuunganisha nukta kuwa moja. (chaguo-msingi: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -318,3 +310,11 @@ msgstr "Kitambulisho cha Kikundi"
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "Vikundi hufafanua ni vifaa vipi vinajumuishwa katika mwonekano wa ufunikaji. Vitakaguliwa dhidi ya nambari ya kikundi cha kifaa cha AP. 0 ili kuzima"
 
+#~ msgid "Geolocation URL"
+#~ msgstr "URL ya Eneo la Kijiografia"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "Ingiza URL ya huduma ya kutafuta Eneo la Kijiografia kutoka kwa IP.  Anwani ya IP ya kila kifaa itajaribiwa dhidi ya huduma hii ya eneo ikiwa haijawekwa ili kubaini Eneo la Kijiografia la kifaa.  Anwani ya IP ya kifaa itaongezwa mwishoni mwa URL hii."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "Hubainisha nusu-kipenyo cha kuunganisha nukta kuwa moja. (chaguo-msingi: 0.0003)"
