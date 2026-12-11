@@ -4,7 +4,19 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-09-28 16:05-0400\nPO-Revision-Date: 2026-11-26 00:18+0000\nLast-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\nLanguage-Team: Portuguese (Brazil) <https://translate.cacti.net/projects/cacti/gpsmaps/pt_BR/>\nLanguage: pt-BR\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n > 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr ""
+"Project-Id-Version: Cacti\n"
+"Report-Msgid-Bugs-To: developers@cacti.net\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
+"PO-Revision-Date: 2026-11-26 00:18+0000\n"
+"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"Language-Team: Portuguese (Brazil) <https://translate.cacti.net/projects/cacti/gpsmaps/pt_BR/>\n"
+"Language: pt-BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: gpsmap.php
 msgid "Please make sure to properly configure Maps first under Settings > Maps"
@@ -124,14 +136,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "A chave da API do Google Maps não é obrigatória, mas é altamente recomendada; obtenha mais informações na <a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>Documentação do Google</a>."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "URL de Geolocalização"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "Digite a URL do serviço de consulta de IP para Geolocalização. O endereço IP de cada dispositivo será testado nesse serviço de localização, caso não esteja definido, para determinar a Geolocalização do dispositivo. O endereço IP do dispositivo será anexado ao final desta URL."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "Latitude inicial"
 
@@ -188,8 +192,8 @@ msgid "Tab Radius (Required)"
 msgstr "Raio da aba (Obrigatório)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "Define o raio para combinar pontos em um só. (padrão: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -306,3 +310,12 @@ msgstr "ID do Grupo"
 #: setup.php
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "Os grupos definem quais dispositivos são incluídos na sobreposição de cobertura. Será verificado em relação ao número do grupo de dispositivos AP. 0 para desativar"
+
+#~ msgid "Geolocation URL"
+#~ msgstr "URL de Geolocalização"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "Digite a URL do serviço de consulta de IP para Geolocalização. O endereço IP de cada dispositivo será testado nesse serviço de localização, caso não esteja definido, para determinar a Geolocalização do dispositivo. O endereço IP do dispositivo será anexado ao final desta URL."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "Define o raio para combinar pontos em um só. (padrão: 0.0003)"
