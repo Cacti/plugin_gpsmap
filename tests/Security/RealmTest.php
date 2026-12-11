@@ -55,3 +55,15 @@ it('keeps an existing file in each realm so upgrades update it in place', functi
 
 	expect($files)->toBe(['gpstemplates.php,gpstemplates_add.php', 'gpsmap.php,gpsmap_print.php']);
 });
+
+it('registers the realms on install', function () {
+	if (!function_exists('api_plugin_register_hook')) {
+		function api_plugin_register_hook(...$args) {
+		}
+	}
+
+	$GLOBALS['gpsmap_stub_realms'] = [];
+	plugin_gpsmap_install();
+
+	expect(array_column($GLOBALS['gpsmap_stub_realms'], 'file'))->toContain('gpsmap.php,gpsmap_print.php');
+});

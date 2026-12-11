@@ -121,3 +121,18 @@ describe('gpsmap_send_artifact', function () {
 		expect($send('../../../include/config.php'))->toBe('');
 	});
 });
+
+it('rebuilds preserved Placemarks with their Device id and an escaped description', function () {
+	$saved = $GLOBALS['config']['base_path'];
+	gpsmap_test_use_tmp_root();
+
+	file_put_contents(gpsmap_xml_path('all', 'xml'),
+		'<markers><marker gpsmapPreservedAt="1" id="5" name="&lt;b&gt;x" address="a" availability="2" lat="1" lng="2" /></markers>');
+
+	$kml = gpsmap_preserved_kml_placemarks('all');
+
+	$GLOBALS['config']['base_path'] = $saved;
+
+	expect($kml)->toContain('<Placemark id="host-5">');
+	expect($kml)->toContain('<description>&amp;lt;b&amp;gt;x');
+});
