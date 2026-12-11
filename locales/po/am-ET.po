@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-28 16:05-0400\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Amharic\n"
@@ -135,14 +135,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "የGoogle Maps API ቁልፍ የግድ አያስፈልግም ነገር ግን በጥብቅ ይመከራል፣ ተጨማሪ መረጃ በ<a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>Google ሰነድ</a> ላይ ያግኙ።"
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "የጂኦግራፊያዊ መገኛ URL"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "የIP ወደ ጂኦግራፊያዊ መገኛ መፈለጊያ አገልግሎት URL ያስገቡ።  ካልተዘጋጀ የመሣሪያውን ጂኦግራፊያዊ መገኛ ለመወሰን የእያንዳንዱ መሣሪያ IP አድራሻ ከዚህ የመገኛ አገልግሎት ጋር ይሞከራል።  የመሣሪያው IP አድራሻ በዚህ URL መጨረሻ ላይ ይታከላል።"
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "የመጀመሪያ ኬክሮስ"
 
@@ -199,8 +191,8 @@ msgid "Tab Radius (Required)"
 msgstr "የትር ራዲየስ (አስፈላጊ)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "ነጥቦችን ወደ አንድ ለማዋሃድ የሚያገለግል ራዲየስ ይገልጻል። (ነባሪ፦ 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -318,3 +310,11 @@ msgstr "የቡድን መለያ"
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "ቡድኖች በሽፋን ተደራቢው ውስጥ የትኞቹ መሳሪያዎች እንደሚካተቱ ይገልጻሉ። ከAP መሣሪያ ቡድን ቁጥር ጋር ይመሳከራል። ለማሰናከል 0"
 
+#~ msgid "Geolocation URL"
+#~ msgstr "የጂኦግራፊያዊ መገኛ URL"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "የIP ወደ ጂኦግራፊያዊ መገኛ መፈለጊያ አገልግሎት URL ያስገቡ።  ካልተዘጋጀ የመሣሪያውን ጂኦግራፊያዊ መገኛ ለመወሰን የእያንዳንዱ መሣሪያ IP አድራሻ ከዚህ የመገኛ አገልግሎት ጋር ይሞከራል።  የመሣሪያው IP አድራሻ በዚህ URL መጨረሻ ላይ ይታከላል።"
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "ነጥቦችን ወደ አንድ ለማዋሃድ የሚያገለግል ራዲየስ ይገልጻል። (ነባሪ፦ 0.0003)"
