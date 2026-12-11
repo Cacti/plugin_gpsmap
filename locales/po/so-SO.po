@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-28 16:05-0400\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Somali\n"
@@ -135,14 +135,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "Furaha API ee Google Maps looma baahna laakiin aad baa loo kugula talinayaa, macluumaad dheeraad ah ka hel <a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>Dukumeentiga Google</a>."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "URL-ka Goobta Juqraafiyeed"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "Geli URL-ka adeegga raadinta IP ilaa Juqraafiyadda Goobta. Ciwaanka IP ee qalab kasta waxaa lagu tijaabin doonaa adeeggan goobta haddii aan la dejin si loo go'aamiyo Juqraafiyadda Goobta ee aaladaha. Ciwaanka IP ee aaladaha waxaa lagu dari doonaa dhammaadka URL-kan."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "Loolka Bilowga ah"
 
@@ -199,8 +191,8 @@ msgid "Tab Radius (Required)"
 msgstr "Raadiyaska Tab-ka (Loo baahan yahay)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "Waxay qeexaysaa gacan-goobo lagu mideeyo dhibcaha si ay hal u noqdaan. (caadiga ah: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -318,3 +310,11 @@ msgstr "Aqoonsiga Kooxda"
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "Kooxuhu waxay qeexayaan aaladaha lagu daray dahaarka daboolka. Waxaa lala hubin doonaa lambarka kooxda qalabka AP. 0 si loo joojiyo"
 
+#~ msgid "Geolocation URL"
+#~ msgstr "URL-ka Goobta Juqraafiyeed"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "Geli URL-ka adeegga raadinta IP ilaa Juqraafiyadda Goobta. Ciwaanka IP ee qalab kasta waxaa lagu tijaabin doonaa adeeggan goobta haddii aan la dejin si loo go'aamiyo Juqraafiyadda Goobta ee aaladaha. Ciwaanka IP ee aaladaha waxaa lagu dari doonaa dhammaadka URL-kan."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "Waxay qeexaysaa gacan-goobo lagu mideeyo dhibcaha si ay hal u noqdaan. (caadiga ah: 0.0003)"
