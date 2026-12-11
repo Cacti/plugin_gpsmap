@@ -155,14 +155,16 @@ function gpsmap_api_device_save($save) {
  *               keyed by request field name.
  */
 function gpsmap_device_field_rules(): array {
-	$degrees = '^(360|3[0-5][0-9]|[12][0-9][0-9]|[1-9]?[0-9])$';
+	$degrees  = '^(360|3[0-5][0-9]|[12][0-9][0-9]|[1-9]?[0-9])$';
+	/* A fraction may omit its leading zero (.5); a trailing point (5.) is refused. */
+	$fraction = '\.[0-9]+';
 
 	return [
-		'latitude'  => ['regex' => '^-?(90(\.0+)?|[1-8]?[0-9](\.[0-9]+)?)$', 'default' => '0'],
-		'longitude' => ['regex' => '^-?(180(\.0+)?|(1[0-7][0-9]|[1-9]?[0-9])(\.[0-9]+)?)$', 'default' => '0'],
+		'latitude'  => ['regex' => '^-?(90(\.0+)?|[1-8]?[0-9](\.[0-9]+)?|' . $fraction . ')$', 'default' => '0'],
+		'longitude' => ['regex' => '^-?(180(\.0+)?|(1[0-7][0-9]|[1-9]?[0-9])(\.[0-9]+)?|' . $fraction . ')$', 'default' => '0'],
 		'start'     => ['regex' => $degrees, 'default' => '0'],
 		'stop'      => ['regex' => $degrees, 'default' => '360'],
-		'rdistance' => ['regex' => '^[0-9]{1,4}(\.[0-9]+)?$', 'default' => '0'],
+		'rdistance' => ['regex' => '^([0-9]{1,4}(\.[0-9]+)?|' . $fraction . ')$', 'default' => '0'],
 		'groupnum'  => ['regex' => '^[0-9]{1,3}$', 'default' => '0'],
 	];
 }

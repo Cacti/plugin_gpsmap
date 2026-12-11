@@ -286,6 +286,25 @@ if (!function_exists('api_plugin_db_table_create')) {
 	}
 }
 
+if (!function_exists('api_plugin_register_hook')) {
+	function api_plugin_register_hook(...$args) {
+	}
+}
+
+/* Records each realm registration so tests can assert the realm file lists. */
+if (!function_exists('api_plugin_register_realm')) {
+	function api_plugin_register_realm($plugin, $file, $display, $admin = true) {
+		$GLOBALS['gpsmap_stub_realms'][] = array('plugin' => $plugin, 'file' => $file, 'display' => $display);
+	}
+}
+
+/* Returns the Devices in $GLOBALS['gpsmap_stub_allowed_devices'] (default: Device 1). */
+if (!function_exists('get_allowed_devices')) {
+	function get_allowed_devices($sql_where = '', $sql_order = 'description', $sql_limit = '', &$total_rows = 0, $user_id = 0, $device_id = 0) {
+		return $GLOBALS['gpsmap_stub_allowed_devices'] ?? array(array('id' => '1'));
+	}
+}
+
 if (!function_exists('read_config_option')) {
 	function read_config_option($name, $force = false) {
 		return $GLOBALS['gpsmap_stub_settings'][$name] ?? '';

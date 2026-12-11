@@ -76,3 +76,20 @@ it('defaults empty fields and skips Access Point fields that were not posted', f
 
 	expect($save)->toBe(['id' => 7, 'GPScoverage' => 'off', 'latitude' => '0', 'longitude' => '-180', 'groupnum' => '0']);
 });
+
+it('accepts fractions without a leading zero and refuses a trailing point', function () {
+	$_REQUEST = ['latitude' => '.5', 'longitude' => '-.5', 'rdistance' => '.25', 'groupnum' => '1'];
+
+	expect(gpsmap_api_device_save(['id' => 7]))->toBe([
+		'id'          => 7,
+		'GPScoverage' => 'off',
+		'latitude'    => '.5',
+		'longitude'   => '-.5',
+		'rdistance'   => '.25',
+		'groupnum'    => '1',
+	]);
+
+	$_REQUEST = ['latitude' => '5.', 'longitude' => '-.'];
+
+	expect(gpsmap_api_device_save(['id' => 7]))->toBe(['id' => 7, 'GPScoverage' => 'off']);
+});

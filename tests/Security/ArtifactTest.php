@@ -10,12 +10,6 @@
  * and KML documents and removes the Devices the viewer may not see.
  */
 
-if (!function_exists('get_allowed_devices')) {
-	function get_allowed_devices($sql_where = '', $sql_order = 'description', $sql_limit = '', &$total_rows = 0) {
-		return [['id' => '1']];
-	}
-}
-
 beforeAll(function () {
 	require_once __DIR__ . '/../../gpsmap_security.php';
 	require_once __DIR__ . '/../../includes/polling/functions.php';

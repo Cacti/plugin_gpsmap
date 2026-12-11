@@ -11,12 +11,6 @@
  * has to be registered by gpsmap_setup_realms().
  */
 
-if (!function_exists('api_plugin_register_realm')) {
-	function api_plugin_register_realm($plugin, $file, $display, $admin = true) {
-		$GLOBALS['gpsmap_stub_realms'][] = ['plugin' => $plugin, 'file' => $file, 'display' => $display];
-	}
-}
-
 beforeAll(function () {
 	require_once __DIR__ . '/../../setup.php';
 });
@@ -57,11 +51,6 @@ it('keeps an existing file in each realm so upgrades update it in place', functi
 });
 
 it('registers the realms on install', function () {
-	if (!function_exists('api_plugin_register_hook')) {
-		function api_plugin_register_hook(...$args) {
-		}
-	}
-
 	$GLOBALS['gpsmap_stub_realms'] = [];
 	plugin_gpsmap_install();
 
