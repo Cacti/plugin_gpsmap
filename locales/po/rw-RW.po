@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-28 16:05-0400\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Kinyarwanda\n"
@@ -135,14 +135,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "Urufunguzo rwa API rwa Google Maps ntirukenewe byanze bikunze ariko rurasabwa cyane, bona amakuru arambuye kuri <a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>Inyandiko za Google</a>."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "URL y'aho biherereye"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "Andika URL ya serivisi yo gushakisha aho IP iherereye ku ikarita. Buri aderesi ya IP y'ibikoresho izasuzumwa kuri iyi serivisi y'aho biherereye niba idashyizweho kugira ngo hamenyekane aho ibikoresho biherereye. Aderesi ya IP y'igikoresho izongerwa ku mpera z'iyi URL."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "Latitide y'Ibanze"
 
@@ -199,8 +191,8 @@ msgid "Tab Radius (Required)"
 msgstr "Ubuzenguruke bwa Tab (Birakenewe)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "Bigena umuzenguruko wo guhuza utudomo tukaba kamwe. (mburabuzi: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -318,3 +310,11 @@ msgstr "Indangatsinda"
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "Amatsinda asobanura ibikoresho bigaragara ku ikarita y'ubwishingizi bw'ihuzanzira. Bizagenzurwa hakurikijwe nimero y'itsinda ry'igikoresho cya AP. Shyiramo 0 kugira ngo uhagarike"
 
+#~ msgid "Geolocation URL"
+#~ msgstr "URL y'aho biherereye"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "Andika URL ya serivisi yo gushakisha aho IP iherereye ku ikarita. Buri aderesi ya IP y'ibikoresho izasuzumwa kuri iyi serivisi y'aho biherereye niba idashyizweho kugira ngo hamenyekane aho ibikoresho biherereye. Aderesi ya IP y'igikoresho izongerwa ku mpera z'iyi URL."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "Bigena umuzenguruko wo guhuza utudomo tukaba kamwe. (mburabuzi: 0.0003)"
