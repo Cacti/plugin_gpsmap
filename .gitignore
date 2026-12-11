@@ -9,3 +9,6 @@ tests/_dbg.php
 locales/po/*.mo
 locales/LC_MESSAGES/*.mo
 locales/po/*.po
+
+# Local Pest/Xdebug coverage output
+coverage/
