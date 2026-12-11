@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-28 16:05-0400\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
 "PO-Revision-Date: 2026-11-26 00:18+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hindi <https://translate.cacti.net/projects/cacti/gpsmaps/hi/>\n"
@@ -136,14 +136,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "Google Maps API कुंजी आवश्यक नहीं है लेकिन अत्यधिक अनुशंसित है, अधिक जानकारी <a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>Google दस्तावेज़</a> पर प्राप्त करें।"
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "जियोलोकेशन URL"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "IP से भौगोलिक स्थान लुकअप सेवा का URL दर्ज करें। यदि डिवाइस का भौगोलिक स्थान निर्धारित नहीं है, तो प्रत्येक डिवाइस के IP पते का परीक्षण इस स्थान सेवा के विरुद्ध किया जाएगा। डिवाइस का IP पता इस URL के अंत में जोड़ा जाएगा।"
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "प्रारंभिक अक्षांश"
 
@@ -200,8 +192,8 @@ msgid "Tab Radius (Required)"
 msgstr "टैब रेडियस (आवश्यक)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "बिंदुओं को एक में संयोजित करने के लिए त्रिज्या निर्धारित करता है। (डिफ़ॉल्ट: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -318,3 +310,12 @@ msgstr "समूह ID"
 #: setup.php
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "समूह यह परिभाषित करते हैं कि कवरेज ओवरले में कौन-से उपकरण शामिल हैं। इसकी जांच AP डिवाइस समूह संख्या से की जाएगी। अक्षम करने के लिए 0"
+
+#~ msgid "Geolocation URL"
+#~ msgstr "जियोलोकेशन URL"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "IP से भौगोलिक स्थान लुकअप सेवा का URL दर्ज करें। यदि डिवाइस का भौगोलिक स्थान निर्धारित नहीं है, तो प्रत्येक डिवाइस के IP पते का परीक्षण इस स्थान सेवा के विरुद्ध किया जाएगा। डिवाइस का IP पता इस URL के अंत में जोड़ा जाएगा।"
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "बिंदुओं को एक में संयोजित करने के लिए त्रिज्या निर्धारित करता है। (डिफ़ॉल्ट: 0.0003)"
