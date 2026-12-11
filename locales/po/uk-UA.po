@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-28 16:05-0400\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
 "PO-Revision-Date: 2026-11-25 06:55+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Ukrainian\n"
@@ -135,14 +135,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "Ключ Google Maps API не є обов'язковим, але наполегливо рекомендується. Докладніше див. у <a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>документації Google</a>."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "URL геолокації"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "Введіть URL-адресу сервісу геолокації за IP-адресою. Якщо не задано інакше, IP-адреса кожного пристрою перевірятиметься через цей сервіс визначення розташування для встановлення його геолокації. IP-адреса пристрою додаватиметься в кінець цієї URL-адреси."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "Початкова широта"
 
@@ -199,8 +191,8 @@ msgid "Tab Radius (Required)"
 msgstr "Радіус вкладки (обов'язково)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "Визначає радіус для об'єднання точок в одну (типово: 0.0003)."
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -318,3 +310,11 @@ msgstr "ID групи"
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "Групи визначають, які пристрої включаються до накладання покриття. Перевірятиметься за номером групи пристроїв AP. 0 для вимкнення"
 
+#~ msgid "Geolocation URL"
+#~ msgstr "URL геолокації"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "Введіть URL-адресу сервісу геолокації за IP-адресою. Якщо не задано інакше, IP-адреса кожного пристрою перевірятиметься через цей сервіс визначення розташування для встановлення його геолокації. IP-адреса пристрою додаватиметься в кінець цієї URL-адреси."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "Визначає радіус для об'єднання точок в одну (типово: 0.0003)."
