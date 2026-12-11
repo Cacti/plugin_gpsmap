@@ -69,3 +69,15 @@ it('tags each subnet entry with the Devices under it', function () {
 	expect($menu)->toMatch('#data-host-ids="5,7"><a href="[^"]*gpsmap\.php\?subnet=10\.1\.2"#');
 	expect($menu)->toMatch('#data-host-ids="6"><a href="[^"]*gpsmap\.php\?subnet=10\.1\.9"#');
 });
+
+it('tags IPv6 subnet entries with the Devices under them', function () {
+	gpsmap_test_use_tmp_root();
+	$root = gpsmap_test_tmpdir();
+
+	$a = new host('8', '10', '1.0', '2.0', '2001:db8::1', 'A', 'a', 0, '99', '3', '1', 'on', 'Green.png', 'Red.png', 'Yellow.png', '0', '360', '1');
+	$b = new host('9', '10', '1.0', '2.0', '2001:db8::2', 'B', 'b', 0, '99', '3', '1', 'on', 'Green.png', 'Red.png', 'Yellow.png', '0', '360', '1');
+
+	expect(gpsmap_render_region([[], [$a, $b]], 'all'))->toBeTrue();
+
+	expect(file_get_contents($root . '/plugins/gpsmap/XML/all-top.html'))->toContain('data-host-ids="8,9"');
+});
