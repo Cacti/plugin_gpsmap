@@ -39,3 +39,21 @@ it('reports the config as always valid', function () {
 it('reports that no upgrade is pending', function () {
 	expect(plugin_gpsmap_upgrade())->toBeFalse();
 });
+
+it('logs a schema failure on install and records no version', function () {
+	$saved = $GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_version'];
+
+	$GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_version'] = '';
+	$GLOBALS['gpsmap_stub_missing_column']                    = true;
+	$GLOBALS['gpsmap_stub_log']                               = [];
+
+	try {
+		plugin_gpsmap_install();
+
+		expect(read_config_option('plugin_gpsmap_version'))->toBe('');
+		expect(implode("\n", $GLOBALS['gpsmap_stub_log']))->toContain('could not create or verify the required database schema');
+	} finally {
+		unset($GLOBALS['gpsmap_stub_missing_column']);
+		$GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_version'] = $saved;
+	}
+});

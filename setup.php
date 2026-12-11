@@ -62,11 +62,15 @@ function plugin_gpsmap_install() {
 	api_plugin_register_hook('gpsmap', 'poller_bottom',         'gpsmap_poller_bottom',        'includes/polling.php');
 	api_plugin_register_hook('gpsmap', 'page_head',             'gpsmap_page_head',            'setup.php');
 
-	gpsmap_setup_realms();
+	/* Both gate the recorded version: leaving it unrecorded makes the next
+	 * page check run the upgrade, which retries the realms and the schema. */
+	$realms_ok = gpsmap_setup_realms();
 
 	require_once($config['base_path'] . '/plugins/gpsmap/includes/setup/database.php');
 
-	if (gpsmap_setup_database()) {
+	$schema_ok = gpsmap_setup_database();
+
+	if ($realms_ok && $schema_ok) {
 		$info = plugin_gpsmap_version();
 
 		if (empty($info['version'])) {
@@ -80,7 +84,7 @@ function plugin_gpsmap_install() {
 		if (db_execute_prepared('UPDATE plugin_config SET version = ? WHERE directory = ?', [$version, 'gpsmap'])) {
 			set_config_option('plugin_gpsmap_version', $version);
 		}
-	} else {
+	} elseif (!$schema_ok) {
 		cacti_log('ERROR: gpsmap installation could not create or verify the required database schema; correct the database error and retry from Plugin Management', false, 'GPSMAP');
 	}
 }

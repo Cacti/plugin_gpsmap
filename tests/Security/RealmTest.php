@@ -57,6 +57,22 @@ it('registers the realms on install', function () {
 	expect(array_column($GLOBALS['gpsmap_stub_realms'], 'file'))->toContain('gpsmap.php,gpsmap_print.php');
 });
 
+it('leaves the version unrecorded when install could not store the realms', function () {
+	$saved = $GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_version'] ?? null;
+
+	$GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_version'] = '';
+	$GLOBALS['gpsmap_stub_realms']                            = [];
+	$GLOBALS['gpsmap_stub_realm_store_fails']                 = true;
+
+	try {
+		plugin_gpsmap_install();
+		expect(read_config_option('plugin_gpsmap_version'))->toBe('');
+	} finally {
+		unset($GLOBALS['gpsmap_stub_realm_store_fails']);
+		$GLOBALS['gpsmap_stub_settings']['plugin_gpsmap_version'] = $saved;
+	}
+});
+
 it('reports a realm registration that stored nothing', function () {
 	$GLOBALS['gpsmap_stub_realms']            = [];
 	$GLOBALS['gpsmap_stub_realm_store_fails'] = true;
