@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-28 16:05-0400\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
 "PO-Revision-Date: 2026-11-26 18:57+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Croatian <developers@cacti.net>\n"
@@ -134,14 +134,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "Google Maps API ključ nije obavezan, ali se toplo preporučuje; više informacija potražite na stranici <a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>Google dokumentacija</a>."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "URL za geolokaciju"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "Unesite URL servisa za pretraživanje geolokacije prema IP adresi. IP adresa svakog uređaja provjerit će se pomoću ovog lokacijskog servisa ako nije postavljena, radi određivanja geolokacije uređaja. IP adresa uređaja dodat će se na kraj ovog URL-a."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "Početna zemljopisna širina"
 
@@ -198,8 +190,8 @@ msgid "Tab Radius (Required)"
 msgstr "Polumjer kartice (obavezno)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "Definira polumjer za spajanje točaka u jednu. (zadano: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -316,3 +308,12 @@ msgstr "ID grupe"
 #: setup.php
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "Grupe definiraju koji su uređaji uključeni u sloj pokrivenosti. Provjeravat će se u odnosu na broj grupe AP uređaja. 0 za onemogućavanje"
+
+#~ msgid "Geolocation URL"
+#~ msgstr "URL za geolokaciju"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "Unesite URL servisa za pretraživanje geolokacije prema IP adresi. IP adresa svakog uređaja provjerit će se pomoću ovog lokacijskog servisa ako nije postavljena, radi određivanja geolokacije uređaja. IP adresa uređaja dodat će se na kraj ovog URL-a."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "Definira polumjer za spajanje točaka u jednu. (zadano: 0.0003)"
