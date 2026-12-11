@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-28 16:05-0400\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hausa\n"
@@ -135,14 +135,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "Ba dole ba ne a samu Mabuɗin API na Google Maps amma ana ba da shawarar sosai, sami ƙarin bayani a <a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>Takardun Google</a>."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "URL na Wurin Geo"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "Shigar da URL na sabis ɗin binciken IP zuwa Wurin Duniya (Geolocation). Za a gwada kowane adireshin IP na na'ura da wannan sabis ɗin wuri idan ba a saita ba don tantance wurin da na'urar take. Za a ƙara adireshin IP na na'urar a ƙarshen wannan URL."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "Latitude na Farko"
 
@@ -199,8 +191,8 @@ msgid "Tab Radius (Required)"
 msgstr "Lanƙwasar Tab (Ana buƙata)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "Yana bayyana radiyus don haɗa maki su zama ɗaya. (na asali: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -318,3 +310,11 @@ msgstr "Lambar Ƙungiya"
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "Ƙungiyoyi suna bayyana na'urorin da aka haɗa a cikin rufin rarraba sigina. Za a duba da lambar ƙungiyar na'urar AP. 0 don kashewa"
 
+#~ msgid "Geolocation URL"
+#~ msgstr "URL na Wurin Geo"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "Shigar da URL na sabis ɗin binciken IP zuwa Wurin Duniya (Geolocation). Za a gwada kowane adireshin IP na na'ura da wannan sabis ɗin wuri idan ba a saita ba don tantance wurin da na'urar take. Za a ƙara adireshin IP na na'urar a ƙarshen wannan URL."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "Yana bayyana radiyus don haɗa maki su zama ɗaya. (na asali: 0.0003)"
