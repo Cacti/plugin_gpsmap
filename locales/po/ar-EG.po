@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-09-28 16:05-0400\n"
+"POT-Creation-Date: 2026-12-10 18:52-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Arabic (Egypt)\n"
@@ -135,14 +135,6 @@ msgid "The Google Maps API Key is not required but highly recommended, get more 
 msgstr "مفتاح Google Maps API غير مطلوب ولكنه موصى به بشدة، احصل على مزيد من المعلومات في <a href='https://developers.google.com/maps/documentation/javascript/tutorial#api_key'>وثائق Google</a>."
 
 #: includes/setup/settings.php
-msgid "Geolocation URL"
-msgstr "عنوان URL للموقع الجغرافي"
-
-#: includes/setup/settings.php
-msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
-msgstr "أدخل عنوان URL لخدمة البحث عن الموقع الجغرافي لعنوان IP. سيتم اختبار عنوان IP لكل جهاز مقابل خدمة الموقع هذه إذا لم يكن محدداً لتحديد الموقع الجغرافي للجهاز. سيتم إلحاق عنوان IP الخاص بالجهاز بنهاية عنوان URL هذا."
-
-#: includes/setup/settings.php
 msgid "Initial Latitude"
 msgstr "خط العرض الأولي"
 
@@ -199,8 +191,8 @@ msgid "Tab Radius (Required)"
 msgstr "نصف قطر التبويب (مطلوب)"
 
 #: includes/setup/settings.php
-msgid "Defines radius to combine points into one. (default: 0.0003)"
-msgstr "يحدد نصف القطر لدمج النقاط في نقطة واحدة. (الافتراضي: 0.0003)"
+msgid "Defines the radius, in degrees of latitude, within which nearby points combine into one tabbed popup. The east-west distance is adjusted for latitude, so the same value covers the same ground distance everywhere. (default: 0.0003, about 33 meters)"
+msgstr ""
 
 #: includes/setup/settings.php
 msgid "Fill Color"
@@ -318,3 +310,11 @@ msgstr "معرّف المجموعة"
 msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
 msgstr "تحدد المجموعات الأجهزة المضمّنة في طبقة التغطية. سيتم التحقق منها مقابل رقم مجموعة جهاز نقطة الوصول (AP). أدخل 0 للتعطيل"
 
+#~ msgid "Geolocation URL"
+#~ msgstr "عنوان URL للموقع الجغرافي"
+
+#~ msgid "Enter the URL of the IP to Geolocation lookup service.  Every devices IP address will be tested against this location service if not set to determine the devices Geolocation.  The devices IP address will be appended to the end of this URL."
+#~ msgstr "أدخل عنوان URL لخدمة البحث عن الموقع الجغرافي لعنوان IP. سيتم اختبار عنوان IP لكل جهاز مقابل خدمة الموقع هذه إذا لم يكن محدداً لتحديد الموقع الجغرافي للجهاز. سيتم إلحاق عنوان IP الخاص بالجهاز بنهاية عنوان URL هذا."
+
+#~ msgid "Defines radius to combine points into one. (default: 0.0003)"
+#~ msgstr "يحدد نصف القطر لدمج النقاط في نقطة واحدة. (الافتراضي: 0.0003)"
