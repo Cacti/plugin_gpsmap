@@ -4,19 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr ""
-"Project-Id-Version: Cacti\n"
-"Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-10 18:52-0500\n"
-"PO-Revision-Date: 2026-11-26 00:18+0000\n"
-"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Georgian <https://translate.cacti.net/projects/cacti/gpsmaps/ka/>\n"
-"Language: ka-GE\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-10 18:52-0500\nPO-Revision-Date: 2026-12-15 09:18+0000\nLast-Translator: Ekaterine papava <papava.e@gtu.ge>\nLanguage-Team: Georgian <https://translate.cacti.net/projects/cacti/gpsmaps/ka/>\nLanguage: ka-GE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: gpsmap.php
 msgid "Please make sure to properly configure Maps first under Settings > Maps"
@@ -92,7 +80,7 @@ msgstr "არა"
 
 #: gpstemplates.php
 msgid "Yes"
-msgstr "დიახ"
+msgstr "კი"
 
 #: gpstemplates.php
 msgid "Map Template Edit"
@@ -111,13 +99,11 @@ msgstr "დაწყება გრადუსებში"
 
 #: includes/polling/processregion.php
 msgid "Print"
-msgstr ""
+msgstr "დაბეჭდვა"
 
 #: includes/setup/settings.php includes/setup/tabs.php
-#, fuzzy
-#| msgid "View Maps"
 msgid "Maps"
-msgstr "რუკების ნახვა"
+msgstr "რუკები"
 
 #: includes/setup/settings.php
 #, fuzzy
@@ -127,13 +113,11 @@ msgstr "მოწყობილობის შაბლონი"
 
 #: includes/setup/settings.php
 msgid "Map"
-msgstr ""
+msgstr "რუკა"
 
 #: includes/setup/settings.php
-#, fuzzy
-#| msgid "Map Templates"
 msgid "Templates"
-msgstr "რუკის ნიმუშები"
+msgstr "შაბლონები"
 
 #: includes/setup/settings.php
 msgid "Google API Key"
@@ -168,10 +152,8 @@ msgid "Defines the elevation of the map from 0 - 12"
 msgstr ""
 
 #: includes/setup/settings.php
-#, fuzzy
-#| msgid "Map Settings"
 msgid "Display Settings"
-msgstr "რუკის პარამეტრები"
+msgstr "ჩვენების მორგება"
 
 #: includes/setup/settings.php
 msgid "Display Disabled Devices"
@@ -253,7 +235,7 @@ msgstr ""
 
 #: includes/setup/settings.php
 msgid "Quality"
-msgstr ""
+msgstr "ხარისხი"
 
 #: includes/setup/settings.php
 msgid "Number of divisions in circle (preferably > 15) greater numbers can slow down browser performance."
