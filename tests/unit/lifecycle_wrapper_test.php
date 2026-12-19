@@ -8,7 +8,7 @@
 /*
  * Unit coverage for the plugin lifecycle contract functions in setup.php
  * that are not already exercised by the isolated-process
- * tests/Integration/UpgradeTest.php probe: plugin_gpsmap_uninstall(),
+ * tests/integration/upgrade_test.php probe: plugin_gpsmap_uninstall(),
  * plugin_gpsmap_check_config(), and plugin_gpsmap_upgrade().
  *
  * Both check_config()/upgrade() delegate to gpsmap_check_upgrade(), so
