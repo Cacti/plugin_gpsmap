@@ -87,13 +87,13 @@ var gpsmap = {
 	// -------------------------------------------------------------------------
 	drawCoverage : function(xmlMarker) {
 		var center = new google.maps.LatLng(
-			parseFloat(xmlMarker.getAttribute('lat')),
-			parseFloat(xmlMarker.getAttribute('lng'))
+			Number.parseFloat(xmlMarker.getAttribute('lat')),
+			Number.parseFloat(xmlMarker.getAttribute('lng'))
 		);
 
 		var radius = xmlMarker.getAttribute('radius');
-		var start = parseInt(xmlMarker.getAttribute('start'));
-		var stop = parseInt(xmlMarker.getAttribute('stop'));
+		var start = Number.parseInt(xmlMarker.getAttribute('start'));
+		var stop = Number.parseInt(xmlMarker.getAttribute('stop'));
 		var points = [];
 		var degrees = stop - start;
 
@@ -113,7 +113,7 @@ var gpsmap = {
 			degrees = 360;
 		}
 
-		var step = parseInt(degrees / this.circleQuality);
+		var step = Number.parseInt(degrees / this.circleQuality);
 		if (step === 0) {
 			step = 1;
 		}
@@ -184,8 +184,8 @@ var gpsmap = {
 			name = xmlMarker.getAttribute('name'),
 			status = xmlMarker.getAttribute('status'),
 			point = new google.maps.LatLng(
-				parseFloat(xmlMarker.getAttribute('lat')),
-				parseFloat(xmlMarker.getAttribute('lng'))
+				Number.parseFloat(xmlMarker.getAttribute('lat')),
+				Number.parseFloat(xmlMarker.getAttribute('lng'))
 			),
 			joined = xmlMarker.getAttribute('templateId') + status,
 			mapMarker = new google.maps.Marker({
@@ -281,13 +281,13 @@ var gpsmap = {
 			document.body.style.height = windowheight + 'px';
 
 			if (frame) {
-				frame.style.height = parseInt(windowheight - 105) + 'px';
+				frame.style.height = Number.parseInt(windowheight - 105) + 'px';
 			}
 		} else {
 			document.body.style.height = htmlheight + 'px';
 
 			if (frame) {
-				frame.style.height = parseInt(htmlheight - 105) + 'px'; 
+				frame.style.height = Number.parseInt(htmlheight - 105) + 'px'; 
 			}
 		}
 	},
