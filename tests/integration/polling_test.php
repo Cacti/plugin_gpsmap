@@ -309,6 +309,15 @@ it('coverage radius: group geometry, configured radius and coverage toggle', fun
 	region('all');
 	assert_true('coverageXML: radius keeps the furthest member, not the last', gpsmap_test_tower_radius(file_get_contents(gpsmap_xml_path('all', 'xml'))) > 1000.0);
 
+	// 0 is the default Group ID and a group like any other.
+	$GLOBALS['gpsmap_stub_rows']['hosts'] = [
+		gpsmap_test_row(['id' => '1', 'hostname' => '10.5.0.1', 'host_template_id' => '10', 'groupnum' => '0']),
+		gpsmap_test_row(['id' => '2', 'hostname' => '10.5.0.2', 'host_template_id' => '20', 'groupnum' => '0',
+			'latitude' => '-33.8688', 'longitude' => '151.2093']),
+	];
+	region('all');
+	assert_true('coverageXML: devices in group 0 widen the radius', gpsmap_test_tower_radius(file_get_contents(gpsmap_xml_path('all', 'xml'))) > 1000.0);
+
 	// Devices on opposite sides of the antimeridian are nearby and must not
 	// produce a near-global coverage radius.
 	$GLOBALS['gpsmap_stub_rows']['hosts'] = [

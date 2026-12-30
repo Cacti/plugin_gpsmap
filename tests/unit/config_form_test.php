@@ -40,4 +40,5 @@ it('inserts the map fields immediately after disabled, preserving the rest', fun
 
 	expect(array_search('gpsSpacer', $keys))->toBeGreaterThan(array_search('disabled', $keys));
 	expect($fields_host_edit['latitude']['method'])->toBe('textbox');
+	expect($fields_host_edit['groupnum']['description'])->toContain('0 is a group like any other number');
 });

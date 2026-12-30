@@ -152,7 +152,7 @@ Access Points take three further values:
 
 | Field | Meaning |
 | --- | --- |
-| Group ID | Devices sharing this number determine how far the coverage area extends; 0 disables |
+| Group ID | Devices sharing this number determine how far the coverage area extends. 0, the default, is a group like any other number |
 | Starting Degree | Start of the coverage arc, 0 to 360 |
 | Stopping Degree | End of the coverage arc, 0 to 360 |
 | Specify Radius | Fixed radius, instead of deriving it from group members |
