@@ -35,6 +35,7 @@ var gpsmap = {
 	coverageOverlay : '',
 	markerArray : [],
 	APArray : [],
+	coverageArray : [],
 	t_error : 0,
 
 	// -------------------------------------------------------------------------
@@ -141,7 +142,7 @@ var gpsmap = {
 			points.push(center);
 		}
 
-		new google.maps.Polygon({
+		this.coverageArray.push(new google.maps.Polygon({
 			clickable: false,
 			fillColor : '#' + this.fillColor,
 			fillOpacity : this.fillOpa,
@@ -150,7 +151,7 @@ var gpsmap = {
 			strokeColor : '#' + this.liColor,
 			strokeOpacity : this.liOpa,
 			strokeWeight : this.liWidth
-		});
+		}));
 	},
 
 	// -------------------------------------------------------------------------
@@ -176,6 +177,13 @@ var gpsmap = {
 			this.markerArray[i].setMap(null);
 		}
 		this.markerArray = [];
+
+		// The coverage areas are drawn again from the next download.
+		for (var j = 0; j < this.coverageArray.length; j++) {
+			this.coverageArray[j].setMap(null);
+		}
+		this.coverageArray = [];
+		this.APArray = [];
 	},
 	
 	// -------------------------------------------------------------------------
