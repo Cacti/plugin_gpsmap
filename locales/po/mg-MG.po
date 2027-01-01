@@ -307,8 +307,11 @@ msgid "Group ID"
 msgstr "ID-n'ny vondrona"
 
 #: setup.php
-msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
-msgstr "Ny vondrona no mamaritra izay Fitaovana tafiditra ao amin'ny saron'ny fandrakofana. Hoamarinina amin'ny laharan'ny vondron'ny Fitaovana AP. 0 mba tsy hampavitrika."
+msgid "Devices with the same Group ID as an Access Point extend its coverage area. 0 is a group like any other number."
+msgstr ""
+
+#~ msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
+#~ msgstr "Ny vondrona no mamaritra izay Fitaovana tafiditra ao amin'ny saron'ny fandrakofana. Hoamarinina amin'ny laharan'ny vondron'ny Fitaovana AP. 0 mba tsy hampavitrika."
 
 #~ msgid "Geolocation URL"
 #~ msgstr "URL an'ny toerana jeografika"
