@@ -307,8 +307,11 @@ msgid "Group ID"
 msgstr "Aqoonsiga Kooxda"
 
 #: setup.php
-msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
-msgstr "Kooxuhu waxay qeexayaan aaladaha lagu daray dahaarka daboolka. Waxaa lala hubin doonaa lambarka kooxda qalabka AP. 0 si loo joojiyo"
+msgid "Devices with the same Group ID as an Access Point extend its coverage area. 0 is a group like any other number."
+msgstr ""
+
+#~ msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
+#~ msgstr "Kooxuhu waxay qeexayaan aaladaha lagu daray dahaarka daboolka. Waxaa lala hubin doonaa lambarka kooxda qalabka AP. 0 si loo joojiyo"
 
 #~ msgid "Geolocation URL"
 #~ msgstr "URL-ka Goobta Juqraafiyeed"
