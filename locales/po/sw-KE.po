@@ -307,8 +307,11 @@ msgid "Group ID"
 msgstr "Kitambulisho cha Kikundi"
 
 #: setup.php
-msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
-msgstr "Vikundi hufafanua ni vifaa vipi vinajumuishwa katika mwonekano wa ufunikaji. Vitakaguliwa dhidi ya nambari ya kikundi cha kifaa cha AP. 0 ili kuzima"
+msgid "Devices with the same Group ID as an Access Point extend its coverage area. 0 is a group like any other number."
+msgstr ""
+
+#~ msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
+#~ msgstr "Vikundi hufafanua ni vifaa vipi vinajumuishwa katika mwonekano wa ufunikaji. Vitakaguliwa dhidi ya nambari ya kikundi cha kifaa cha AP. 0 ili kuzima"
 
 #~ msgid "Geolocation URL"
 #~ msgstr "URL ya Eneo la Kijiografia"
