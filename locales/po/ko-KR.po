@@ -308,8 +308,11 @@ msgid "Group ID"
 msgstr "그룹 ID"
 
 #: setup.php
-msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
-msgstr "그룹은 커버리지 오버레이에 포함될 장치를 정의합니다. AP 장치 그룹 번호와 대조하여 확인됩니다. 비활성화하려면 0을 입력하십시오"
+msgid "Devices with the same Group ID as an Access Point extend its coverage area. 0 is a group like any other number."
+msgstr ""
+
+#~ msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
+#~ msgstr "그룹은 커버리지 오버레이에 포함될 장치를 정의합니다. AP 장치 그룹 번호와 대조하여 확인됩니다. 비활성화하려면 0을 입력하십시오"
 
 #~ msgid "Geolocation URL"
 #~ msgstr "위치 정보(Geolocation) URL"
