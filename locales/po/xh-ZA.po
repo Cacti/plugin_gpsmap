@@ -307,8 +307,11 @@ msgid "Group ID"
 msgstr "I-ID yeQela"
 
 #: setup.php
-msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
-msgstr "Amaqela achaza ukuba zeziphi izixhobo ezibandakanyiweyo kwisigqubutelo sogubungelo. Kuya kukhangelwa ngokuchasene nenombolo yeqela lesixhobo se-AP. 0 ukucima"
+msgid "Devices with the same Group ID as an Access Point extend its coverage area. 0 is a group like any other number."
+msgstr ""
+
+#~ msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
+#~ msgstr "Amaqela achaza ukuba zeziphi izixhobo ezibandakanyiweyo kwisigqubutelo sogubungelo. Kuya kukhangelwa ngokuchasene nenombolo yeqela lesixhobo se-AP. 0 ukucima"
 
 #~ msgid "Geolocation URL"
 #~ msgstr "I-URL Yendawo ye-Geo"
