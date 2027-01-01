@@ -307,8 +307,11 @@ msgid "Group ID"
 msgstr "ID Ẹgbẹ́"
 
 #: setup.php
-msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
-msgstr "Àwọn ẹgbẹ́ ń ṣàlàyé àwọn ẹ̀rọ tí a fi kún ìbòrí agbègbè. A ó yẹ̀ ẹ́ wò pẹ̀lú nọ́ńbà ẹgbẹ́ ẹ̀rọ AP. 0 láti pa á"
+msgid "Devices with the same Group ID as an Access Point extend its coverage area. 0 is a group like any other number."
+msgstr ""
+
+#~ msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
+#~ msgstr "Àwọn ẹgbẹ́ ń ṣàlàyé àwọn ẹ̀rọ tí a fi kún ìbòrí agbègbè. A ó yẹ̀ ẹ́ wò pẹ̀lú nọ́ńbà ẹgbẹ́ ẹ̀rọ AP. 0 láti pa á"
 
 #~ msgid "Geolocation URL"
 #~ msgstr "URL Ipò Agbègbè"
