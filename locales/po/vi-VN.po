@@ -308,8 +308,11 @@ msgid "Group ID"
 msgstr "ID Nhóm"
 
 #: setup.php
-msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
-msgstr "Các nhóm xác định những thiết bị nào được đưa vào lớp phủ vùng phủ sóng. Sẽ được kiểm tra theo số nhóm thiết bị AP. Đặt 0 để tắt"
+msgid "Devices with the same Group ID as an Access Point extend its coverage area. 0 is a group like any other number."
+msgstr ""
+
+#~ msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
+#~ msgstr "Các nhóm xác định những thiết bị nào được đưa vào lớp phủ vùng phủ sóng. Sẽ được kiểm tra theo số nhóm thiết bị AP. Đặt 0 để tắt"
 
 #~ msgid "Geolocation URL"
 #~ msgstr "URL định vị địa lý"
