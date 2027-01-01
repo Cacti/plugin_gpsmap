@@ -399,7 +399,7 @@ function gpsmap_config_form() {
 
 			$fields_host_edit3['groupnum'] = [
 				'friendly_name' => __('Group ID', 'gpsmap'),
-				'description'   => __('Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable', 'gpsmap'),
+				'description'   => __('Devices with the same Group ID as an Access Point extend its coverage area. 0 is a group like any other number.', 'gpsmap'),
 				'method'        => 'textbox',
 				'max_length'    => 3,
 				'value'         => '|arg1:groupnum|',
