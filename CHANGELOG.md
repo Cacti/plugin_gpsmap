@@ -32,6 +32,7 @@
 * issue: Measure CI coverage with xdebug instead of pcov, enforce patch coverage of changed lines, and remove the inert COMPOSER_ROOT_VERSION env from the Pest step
 * issue: Pin the CI database image and shared test dependencies, disable persisted checkout credentials, limit workflow permissions and runtime, and test PHP 8.5 and 8.6
 * issue: Gate `cacti.pot` updates on a pull request's i18n changes instead of regenerating it, and validate translations and the POT file in CI
+* issue#183: Remove the coverage areas of the previous refresh before the map draws them again, so they no longer pile up and turn opaque, and the area of a moved or removed Access Point goes away
 * feature: Raise the minimum Cacti version from 1.1.17 to 1.2.29
 * feature: Add a root `manifest.json` and an upgrade-time file prune that removes moved or deleted files (such as the old `print.php`) and dev-only bundled files on a version change, refuses any path resolving outside the plugin directory, and logs anything it cannot remove
 * feature: Add Bosnian (bs-BA), Croatian (hr-HR), Serbian (sr-RS), Ukrainian (uk-UA) and 15 African language catalogs matching Cacti core
