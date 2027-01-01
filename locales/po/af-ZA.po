@@ -307,8 +307,11 @@ msgid "Group ID"
 msgstr "Groep-ID"
 
 #: setup.php
-msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
-msgstr "Groepe definieer watter toestelle in die dekkingsoorleg ingesluit word. Sal teen die AP-toestelgroepnommer nagegaan word. 0 om te deaktiveer"
+msgid "Devices with the same Group ID as an Access Point extend its coverage area. 0 is a group like any other number."
+msgstr ""
+
+#~ msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
+#~ msgstr "Groepe definieer watter toestelle in die dekkingsoorleg ingesluit word. Sal teen die AP-toestelgroepnommer nagegaan word. 0 om te deaktiveer"
 
 #~ msgid "Geolocation URL"
 #~ msgstr "Geoligging-URL"
