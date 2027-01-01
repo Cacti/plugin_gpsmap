@@ -307,8 +307,11 @@ msgid "Group ID"
 msgstr "Indangatsinda"
 
 #: setup.php
-msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
-msgstr "Amatsinda asobanura ibikoresho bigaragara ku ikarita y'ubwishingizi bw'ihuzanzira. Bizagenzurwa hakurikijwe nimero y'itsinda ry'igikoresho cya AP. Shyiramo 0 kugira ngo uhagarike"
+msgid "Devices with the same Group ID as an Access Point extend its coverage area. 0 is a group like any other number."
+msgstr ""
+
+#~ msgid "Groups define what devices are included in the coverage overlay. Will be checked against AP device group number. 0 to disable"
+#~ msgstr "Amatsinda asobanura ibikoresho bigaragara ku ikarita y'ubwishingizi bw'ihuzanzira. Bizagenzurwa hakurikijwe nimero y'itsinda ry'igikoresho cya AP. Shyiramo 0 kugira ngo uhagarike"
 
 #~ msgid "Geolocation URL"
 #~ msgstr "URL y'aho biherereye"
